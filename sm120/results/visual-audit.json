@@ -1,0 +1,849 @@
+{
+  "annotations": "Post-hoc manual rectangles on 36 fixed PNGs. No desktop actions.",
+  "recorded_point_outside": [
+    "ground_0_07",
+    "ground_0_09",
+    "ground_0_14",
+    "ground_0_17",
+    "ground_0_27",
+    "ground_0_30",
+    "ground_2_00",
+    "ground_2_04",
+    "ground_2_12",
+    "ground_2_15",
+    "ground_2_20",
+    "ground_2_23",
+    "ground_2_24",
+    "ground_2_27",
+    "ground_2_31",
+    "ground_2_38",
+    "ground_2_39"
+  ],
+  "points_checked": 36,
+  "arms": {
+    "control": {
+      "fresh": {
+        "attempts": 180,
+        "valid_clicks": 176,
+        "historical_25px": 121,
+        "inside": 167,
+        "inside_per_run": [
+          32,
+          35,
+          31,
+          34,
+          35
+        ],
+        "inset_2_source_px": 162,
+        "outset_2_source_px": 168,
+        "inside_but_not_historical": 52,
+        "historical_but_not_inside": 6,
+        "distance_to_center_px": {
+          "median": 2.103,
+          "mean": 7.116,
+          "p95": 31.5
+        },
+        "center_25px": 158,
+        "targets": {
+          "ground_0_00": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_0_07": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 0
+          },
+          "ground_0_09": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 0
+          },
+          "ground_0_10": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_0_11": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_0_13": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_0_14": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 0
+          },
+          "ground_0_15": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_0_17": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_0_23": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 4
+          },
+          "ground_0_27": {
+            "hits": 4,
+            "attempts": 5,
+            "historical_25px": 0
+          },
+          "ground_0_30": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 0
+          },
+          "ground_1_00": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_1_01": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_1_02": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_1_03": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_1_04": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_1_05": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 2
+          },
+          "ground_1_06": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 3
+          },
+          "ground_1_07": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_1_08": {
+            "hits": 3,
+            "attempts": 5,
+            "historical_25px": 3
+          },
+          "ground_1_09": {
+            "hits": 3,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_1_11": {
+            "hits": 4,
+            "attempts": 5,
+            "historical_25px": 3
+          },
+          "ground_1_13": {
+            "hits": 4,
+            "attempts": 5,
+            "historical_25px": 4
+          },
+          "ground_2_00": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 0
+          },
+          "ground_2_04": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_2_10": {
+            "hits": 4,
+            "attempts": 5,
+            "historical_25px": 4
+          },
+          "ground_2_12": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 0
+          },
+          "ground_2_15": {
+            "hits": 1,
+            "attempts": 5,
+            "historical_25px": 4
+          },
+          "ground_2_20": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_2_23": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_2_24": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 0
+          },
+          "ground_2_27": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_2_31": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 0
+          },
+          "ground_2_38": {
+            "hits": 4,
+            "attempts": 5,
+            "historical_25px": 4
+          },
+          "ground_2_39": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          }
+        }
+      },
+      "replay": {
+        "attempts": 180,
+        "valid_clicks": 148,
+        "historical_25px": 97,
+        "inside": 145,
+        "inside_per_run": [
+          23,
+          31,
+          31,
+          34,
+          26
+        ],
+        "inset_2_source_px": 144,
+        "outset_2_source_px": 145,
+        "inside_but_not_historical": 48,
+        "historical_but_not_inside": 0,
+        "distance_to_center_px": {
+          "median": 1.684,
+          "mean": 16.306,
+          "p95": 51.53
+        },
+        "center_25px": 131,
+        "targets": {
+          "ground_0_00": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_0_07": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 0
+          },
+          "ground_0_09": {
+            "hits": 3,
+            "attempts": 5,
+            "historical_25px": 0
+          },
+          "ground_0_10": {
+            "hits": 4,
+            "attempts": 5,
+            "historical_25px": 4
+          },
+          "ground_0_11": {
+            "hits": 4,
+            "attempts": 5,
+            "historical_25px": 4
+          },
+          "ground_0_13": {
+            "hits": 3,
+            "attempts": 5,
+            "historical_25px": 3
+          },
+          "ground_0_14": {
+            "hits": 4,
+            "attempts": 5,
+            "historical_25px": 0
+          },
+          "ground_0_15": {
+            "hits": 4,
+            "attempts": 5,
+            "historical_25px": 4
+          },
+          "ground_0_17": {
+            "hits": 4,
+            "attempts": 5,
+            "historical_25px": 4
+          },
+          "ground_0_23": {
+            "hits": 3,
+            "attempts": 5,
+            "historical_25px": 0
+          },
+          "ground_0_27": {
+            "hits": 2,
+            "attempts": 5,
+            "historical_25px": 0
+          },
+          "ground_0_30": {
+            "hits": 3,
+            "attempts": 5,
+            "historical_25px": 0
+          },
+          "ground_1_00": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_1_01": {
+            "hits": 3,
+            "attempts": 5,
+            "historical_25px": 3
+          },
+          "ground_1_02": {
+            "hits": 4,
+            "attempts": 5,
+            "historical_25px": 4
+          },
+          "ground_1_03": {
+            "hits": 2,
+            "attempts": 5,
+            "historical_25px": 2
+          },
+          "ground_1_04": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_1_05": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_1_06": {
+            "hits": 2,
+            "attempts": 5,
+            "historical_25px": 1
+          },
+          "ground_1_07": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 3
+          },
+          "ground_1_08": {
+            "hits": 0,
+            "attempts": 5,
+            "historical_25px": 0
+          },
+          "ground_1_09": {
+            "hits": 4,
+            "attempts": 5,
+            "historical_25px": 4
+          },
+          "ground_1_11": {
+            "hits": 1,
+            "attempts": 5,
+            "historical_25px": 1
+          },
+          "ground_1_13": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_2_00": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 0
+          },
+          "ground_2_04": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_2_10": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_2_12": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 0
+          },
+          "ground_2_15": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 0
+          },
+          "ground_2_20": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_2_23": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_2_24": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 0
+          },
+          "ground_2_27": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_2_31": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 0
+          },
+          "ground_2_38": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_2_39": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          }
+        }
+      }
+    },
+    "production": {
+      "fresh": {
+        "attempts": 180,
+        "valid_clicks": 175,
+        "historical_25px": 121,
+        "inside": 167,
+        "inside_per_run": [
+          32,
+          34,
+          34,
+          32,
+          35
+        ],
+        "inset_2_source_px": 160,
+        "outset_2_source_px": 167,
+        "inside_but_not_historical": 50,
+        "historical_but_not_inside": 4,
+        "distance_to_center_px": {
+          "median": 2.35,
+          "mean": 18.718,
+          "p95": 59.25
+        },
+        "center_25px": 149,
+        "targets": {
+          "ground_0_00": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_0_07": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 0
+          },
+          "ground_0_09": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 0
+          },
+          "ground_0_10": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_0_11": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_0_13": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_0_14": {
+            "hits": 4,
+            "attempts": 5,
+            "historical_25px": 0
+          },
+          "ground_0_15": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_0_17": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 4
+          },
+          "ground_0_23": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 1
+          },
+          "ground_0_27": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 0
+          },
+          "ground_0_30": {
+            "hits": 3,
+            "attempts": 5,
+            "historical_25px": 0
+          },
+          "ground_1_00": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_1_01": {
+            "hits": 4,
+            "attempts": 5,
+            "historical_25px": 4
+          },
+          "ground_1_02": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_1_03": {
+            "hits": 4,
+            "attempts": 5,
+            "historical_25px": 4
+          },
+          "ground_1_04": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_1_05": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 4
+          },
+          "ground_1_06": {
+            "hits": 4,
+            "attempts": 5,
+            "historical_25px": 4
+          },
+          "ground_1_07": {
+            "hits": 4,
+            "attempts": 5,
+            "historical_25px": 4
+          },
+          "ground_1_08": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 4
+          },
+          "ground_1_09": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_1_11": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_1_13": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 3
+          },
+          "ground_2_00": {
+            "hits": 4,
+            "attempts": 5,
+            "historical_25px": 0
+          },
+          "ground_2_04": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_2_10": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_2_12": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 0
+          },
+          "ground_2_15": {
+            "hits": 0,
+            "attempts": 5,
+            "historical_25px": 4
+          },
+          "ground_2_20": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_2_23": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_2_24": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 0
+          },
+          "ground_2_27": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_2_31": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 0
+          },
+          "ground_2_38": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_2_39": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          }
+        }
+      },
+      "replay": {
+        "attempts": 180,
+        "valid_clicks": 163,
+        "historical_25px": 109,
+        "inside": 163,
+        "inside_per_run": [
+          34,
+          32,
+          30,
+          36,
+          31
+        ],
+        "inset_2_source_px": 162,
+        "outset_2_source_px": 163,
+        "inside_but_not_historical": 54,
+        "historical_but_not_inside": 0,
+        "distance_to_center_px": {
+          "median": 1.521,
+          "mean": 7.023,
+          "p95": 42.826
+        },
+        "center_25px": 147,
+        "targets": {
+          "ground_0_00": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_0_07": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 0
+          },
+          "ground_0_09": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 0
+          },
+          "ground_0_10": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_0_11": {
+            "hits": 4,
+            "attempts": 5,
+            "historical_25px": 4
+          },
+          "ground_0_13": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_0_14": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 0
+          },
+          "ground_0_15": {
+            "hits": 3,
+            "attempts": 5,
+            "historical_25px": 3
+          },
+          "ground_0_17": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_0_23": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 0
+          },
+          "ground_0_27": {
+            "hits": 4,
+            "attempts": 5,
+            "historical_25px": 0
+          },
+          "ground_0_30": {
+            "hits": 4,
+            "attempts": 5,
+            "historical_25px": 0
+          },
+          "ground_1_00": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_1_01": {
+            "hits": 4,
+            "attempts": 5,
+            "historical_25px": 4
+          },
+          "ground_1_02": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_1_03": {
+            "hits": 3,
+            "attempts": 5,
+            "historical_25px": 3
+          },
+          "ground_1_04": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_1_05": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_1_06": {
+            "hits": 2,
+            "attempts": 5,
+            "historical_25px": 1
+          },
+          "ground_1_07": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_1_08": {
+            "hits": 2,
+            "attempts": 5,
+            "historical_25px": 2
+          },
+          "ground_1_09": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_1_11": {
+            "hits": 2,
+            "attempts": 5,
+            "historical_25px": 2
+          },
+          "ground_1_13": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_2_00": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 0
+          },
+          "ground_2_04": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_2_10": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_2_12": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 0
+          },
+          "ground_2_15": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 0
+          },
+          "ground_2_20": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_2_23": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_2_24": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 0
+          },
+          "ground_2_27": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_2_31": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 0
+          },
+          "ground_2_38": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          },
+          "ground_2_39": {
+            "hits": 5,
+            "attempts": 5,
+            "historical_25px": 5
+          }
+        }
+      }
+    }
+  }
+}

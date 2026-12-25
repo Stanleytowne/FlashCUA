@@ -1,0 +1,116 @@
+{
+  "note": "Comparison with the first action in each recorded step. A different action can be reasonable. Unfinished and unparsable programs count as mismatches.",
+  "baseline": "streamBF",
+  "optimized": "streamPlus",
+  "aim": {
+    "n": 96,
+    "same_ids": 57,
+    "same_first_verb": 96
+  },
+  "ground": {
+    "n": 108,
+    "same_ids": 54,
+    "same_first_verb": 108
+  },
+  "ril": {
+    "n": 360,
+    "same_ids": 150,
+    "same_first_verb": 330,
+    "baseline": [
+      {
+        "requests": 120,
+        "parsed": 112,
+        "first_verb_matches_recording": 51,
+        "recorded_single_clicks": 66,
+        "predicted_click_within_25px": 6,
+        "click_distances_px": {
+          "median": 235.439,
+          "mean": 330.071,
+          "p95": 773.589,
+          "min": 2.137,
+          "max": 790.489
+        }
+      },
+      {
+        "requests": 120,
+        "parsed": 112,
+        "first_verb_matches_recording": 51,
+        "recorded_single_clicks": 66,
+        "predicted_click_within_25px": 6,
+        "click_distances_px": {
+          "median": 235.439,
+          "mean": 330.071,
+          "p95": 773.589,
+          "min": 2.137,
+          "max": 790.489
+        }
+      },
+      {
+        "requests": 120,
+        "parsed": 112,
+        "first_verb_matches_recording": 51,
+        "recorded_single_clicks": 66,
+        "predicted_click_within_25px": 6,
+        "click_distances_px": {
+          "median": 235.439,
+          "mean": 330.071,
+          "p95": 773.589,
+          "min": 2.137,
+          "max": 790.489
+        }
+      }
+    ],
+    "optimized": [
+      {
+        "requests": 120,
+        "parsed": 115,
+        "first_verb_matches_recording": 50,
+        "recorded_single_clicks": 66,
+        "predicted_click_within_25px": 7,
+        "click_distances_px": {
+          "median": 365.057,
+          "mean": 338.191,
+          "p95": 726.142,
+          "min": 1.477,
+          "max": 788.025
+        }
+      },
+      {
+        "requests": 120,
+        "parsed": 115,
+        "first_verb_matches_recording": 50,
+        "recorded_single_clicks": 66,
+        "predicted_click_within_25px": 7,
+        "click_distances_px": {
+          "median": 365.057,
+          "mean": 338.191,
+          "p95": 726.142,
+          "min": 1.477,
+          "max": 788.025
+        }
+      },
+      {
+        "requests": 120,
+        "parsed": 115,
+        "first_verb_matches_recording": 50,
+        "recorded_single_clicks": 66,
+        "predicted_click_within_25px": 7,
+        "click_distances_px": {
+          "median": 365.057,
+          "mean": 338.191,
+          "p95": 726.142,
+          "min": 1.477,
+          "max": 788.025
+        }
+      }
+    ]
+  },
+  "textcheck": {
+    "n": 32,
+    "same_ids": 24
+  },
+  "panel": {
+    "n": 32,
+    "same_ids": 18
+  }
+}

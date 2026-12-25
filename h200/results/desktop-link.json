@@ -1,0 +1,42 @@
+{
+ "test": "h200/tests/check_desktop_link.py",
+ "date": "2026-12-24",
+ "notes": "Signed Mac bundle and CPU echo on the H200 node, during independent model startup. Includes connection in the first measurement per session. Payload echoed in full in both directions, not an action response. All byte checks passed.",
+ "bytes": [
+  64,
+  172833,
+  0
+ ],
+ "session_round_trips_ms": [
+  [
+   14943.0,
+   3476.5,
+   91.6
+  ],
+  [
+   98.4,
+   3185.1,
+   90.6
+  ],
+  [
+   98.6,
+   2226.8,
+   170.8
+  ],
+  [
+   99.5,
+   3662.9,
+   115.9
+  ],
+  [
+   112.3,
+   2399.3,
+   103.6
+  ],
+  [
+   92.6,
+   2162.2,
+   88.9
+  ]
+ ]
+}

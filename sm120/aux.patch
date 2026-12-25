@@ -1,0 +1,104 @@
+--- a/vllm/models/qwen4_exp/nvidia/model.py
++++ b/vllm/models/qwen4_exp/nvidia/model.py
+@@ -33,6 +33,8 @@
+     VocabParallelEmbedding,
+ )
+ from vllm.model_executor.models.interfaces import (
++    EagleModelMixin,
++    SupportsEagle3,
+     HasInnerState,
+     IsHybrid,
+     MambaStateShapes,
+@@ -373,7 +375,8 @@
+         input_ids: torch.Tensor | None,
+         query_start_loc: torch.Tensor | None,
+         ngram_context: torch.Tensor | None,
+-    ) -> tuple[torch.Tensor, BlockOutput, torch.Tensor]:
++        save_hc_input: bool = False,
++    ) -> tuple[torch.Tensor, BlockOutput, torch.Tensor] | tuple[torch.Tensor, BlockOutput, torch.Tensor, torch.Tensor]:
+         if prev_block_output is None:
+             assert prev_injection is None
+         attn_hc = self.attn_hyper_connection
+@@ -403,6 +406,11 @@
+         else:
+             hidden_states, block_input, injection = attn_hc.mix(hidden_states)
+ 
++        # Single-stream attention input after HC mixing. DFlash2 conditions its
++        # context projection on five of these vectors for each target token.
++        if save_hc_input:
++            aux_input = block_input
++
+         if self.use_hc_sequence_parallel:
+             # Positions retain the full token axis for both text and MRoPE inputs.
+             block_input = sp_all_gather(block_input)[: positions.shape[-1]]
+@@ -436,6 +444,8 @@
+                 mlp_out = (
+                     sp_reduce_scatter(mlp_out) if reduce_output else sp_shard(mlp_out)
+                 )
++        if save_hc_input:
++            return hidden_states, mlp_out, injection, aux_input
+         return hidden_states, mlp_out, injection
+ 
+ 
+@@ -489,7 +499,8 @@
+             moe.experts.update_expert_map()
+ 
+ 
+-class Qwen4ExpModel(nn.Module):
++class Qwen4ExpModel(EagleModelMixin, nn.Module):
++    supports_aux_hidden_states_over_pp = False
+     hf_to_vllm_mapper = Qwen3_5Model.hf_to_vllm_mapper | _EXTRA_WEIGHTS_MAPPER
+ 
+     def __init__(self, *, vllm_config: VllmConfig, prefix: str = "") -> None:
+@@ -668,6 +679,10 @@
+             hidden_states = intermediate_tensors["hidden_states"]
+ 
+         full_num_tokens = positions.shape[-1]
++        taps = self.aux_hidden_state_layers
++        if taps and self.use_hc_sequence_parallel:
++            raise ValueError("This DFlash2 port requires single-device HC")
++        aux: list[torch.Tensor] = []
+         block_output = None
+         injection = None
+         last_layer = None
+@@ -689,7 +704,8 @@
+                     query_start_loc,
+                     ngram_context,
+                 )
+-            hidden_states, block_output, injection = layer(
++            result = layer(
++                save_hc_input=layer_idx in taps,
+                 hidden_states=hidden_states,
+                 prev_block_output=block_output,
+                 prev_injection=injection,
+@@ -698,6 +714,11 @@
+                 query_start_loc=query_start_loc,
+                 ngram_context=ngram_context,
+             )
++            if layer_idx in taps:
++                hidden_states, block_output, injection, state = result
++                aux.append(state)
++            else:
++                hidden_states, block_output, injection = result
+             if deepstack_input_embeds is not None and layer_idx < len(
+                 deepstack_input_embeds
+             ):
+@@ -764,6 +785,10 @@
+             # this tensor is needed by the final mixer regardless).
+             num_tokens = multi_hidden.shape[0]
+             self._mtp_hidden_buffer[:num_tokens].copy_(multi_hidden)
++        if taps:
++            if len(aux) != len(taps):
++                raise ValueError("Incomplete DFlash2 context")
++            return sample_hidden_states, aux
+         return sample_hidden_states
+ 
+     def load_weights(self, weights: Iterable[tuple[str, torch.Tensor]]) -> set[str]:
+@@ -817,6 +842,7 @@
+     SupportsLoRA,
+     SupportsMRoPE,
+     SupportsPP,
++    SupportsEagle3,
+     Qwen4ExpMixtureOfExperts,
+     IsHybrid,
+     SupportsReplaySSM,

@@ -1,0 +1,25 @@
+{
+  "gpu_memory_utilization": 0.955,
+  "kv_cache_memory_bytes": 2415919104,
+  "max_num_batched_tokens": 3072,
+  "compilation_config": {
+    "cudagraph_mode": "FULL_AND_PIECEWISE",
+    "cudagraph_mm_encoder": true,
+    "encoder_cudagraph_token_budgets": [
+      920
+    ],
+    "encoder_cudagraph_max_vision_items_per_batch": 1,
+    "prefill_cudagraph_capture_token_sizes": [
+      64,
+      128,
+      1024,
+      1088,
+      1152,
+      1280,
+      1408,
+      2688,
+      2816
+    ],
+    "max_prefill_cudagraph_capture_tokens": 2816
+  }
+}

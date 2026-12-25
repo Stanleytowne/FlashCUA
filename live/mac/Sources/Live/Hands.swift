@@ -13,8 +13,11 @@ final class Hands {
     /// What keydown! and mousedown! hold down until keyup! and mouseup! (only touched on q). Dropping lets go of all of it.
     private var heldKeys: [(String, CGKeyCode)] = [], heldFlags: CGEventFlags = [], mouseHeld = false, repeating: DispatchSourceTimer?
     private let lock = NSLock()
+    private var retired = false
     /// The overlay: each step before it is carried out (on the main thread), with its places in global points and its text.
     var show: ((String, [CGPoint], String) -> Void)?
+    /// Called by the packet reader before queuing a pointer action, never from q.
+    var beforePoint: ((CGPoint) -> Void)?
     /// keepPointer: after a click or a scroll the real pointer goes back to where the user left it; the agent's own is drawn by the overlay.
     /// lead: ms the hands wait for the drawn cursor to get there first.
     var keepPointer = false, lead = 0.0
@@ -25,9 +28,20 @@ final class Hands {
 
     /// Drops everything that has not been carried out yet.
     func drop() { lock.lock(); epoch += 1; lock.unlock(); q.async { self.letGo() } }
+    /// A private desktop task owns a fresh pair of hands. Reject even late packets after Esc.
+    func retire() {
+        lock.lock(); retired = true; epoch += 1; lock.unlock()
+        // Release held keys before a user-initiated app quit can end the process.
+        q.sync { self.letGo() }
+    }
+    private var isRetired: Bool { lock.lock(); defer { lock.unlock() }; return retired }
     func run(_ s: Step, done: @escaping (Double) -> Void) {
         lock.lock(); let e = epoch; lock.unlock()
-        q.async { self.lock.lock(); let ok = e == self.epoch; self.lock.unlock(); if ok { if self.dry { self.preview(s) } else { self.perform(s) }; done(Clock.ms()) } }
+        if !dry, let beforePoint, case .event(let name, let args, _) = s,
+           Hands.pointing.contains(name), let target = point(args, name == "scroll" ? 1 : 0) {
+            beforePoint(target)
+        }
+        q.async { self.lock.lock(); let ok = !self.retired && e == self.epoch; self.lock.unlock(); if ok { if self.dry { self.preview(s) } else { self.perform(s) }; done(Clock.ms()) } }
     }
     private func post(_ e: CGEvent?) { guard let e else { return }; e.setIntegerValueField(.eventSourceUserData, value: Hands.mark); if let pid { e.postToPid(pid) } else { e.post(tap: .cghidEventTap) } }
     private func gap(_ ms: Double) { usleep(UInt32(ms * 1000)) }
@@ -98,7 +112,7 @@ final class Hands {
     private func giveBack(_ u: CGPoint) {
         let k = steps
         q.asyncAfter(deadline: .now() + .milliseconds(60)) { [self] in
-            guard k == steps, !mouseHeld, let now = CGEvent(source: nil)?.location, hypot(now.x - at.x, now.y - at.y) <= 2 else { return }
+            guard !isRetired, k == steps, !mouseHeld, let now = CGEvent(source: nil)?.location, hypot(now.x - at.x, now.y - at.y) <= 2 else { return }
             CGWarpMouseCursorPosition(u); CGAssociateMouseAndMouseCursorPosition(1)
         }
     }

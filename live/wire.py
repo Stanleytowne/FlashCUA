@@ -1,6 +1,7 @@
 """What goes over the connection, and the connection itself (net/, through ctypes). Used by the server and the test client."""
 import ctypes as C
 import json
+import os
 import struct
 import threading
 import zlib
@@ -26,7 +27,11 @@ class Film:
     """H.265 pictures of one session, each into the changed tiles of the picture before."""
     def __init__(self):
         import av
-        self.c = av.CodecContext.create("hevc", "r"); self.c.thread_count = 4; self.c.thread_type = "SLICE"; self.av = av; self.next = 0
+        self.convert = None
+        if os.environ.get("FC_VIDEO_FAST") == "1":
+            from h200.film import convert
+            self.convert = convert
+        self.c = av.CodecContext.create("hevc", "r"); self.c.thread_count = 1 if self.convert else 4; self.c.thread_type = "SLICE"; self.av = av; self.next = 0
 
     def apply(self, body, prev, w, h, out):
         """body: "H265", alone, tile size, number (u16), changed tiles (bits), stream. `out`: w*h*3 bytes to fill. -> the rows (of 768 bytes) that changed"""
@@ -47,6 +52,8 @@ class Film:
         try: f = self.c.decode(self.av.Packet(bytes(body[k:])))
         except Exception as e: raise OutOfStep(f"it does not decode: {e!r}"[:120])
         if len(f) != 1 or f[0].is_corrupt or (f[0].width, f[0].height) != (w, h): raise OutOfStep(f"{len(f)} pictures came out" + (", damaged" if f and f[0].is_corrupt else ""))
+        if self.convert and self.convert(f[0], out, prev, m, T) is not None:
+            return None
         new = f[-1].reformat(format="rgb24", src_colorspace="ITU709", dst_colorspace="ITU709", src_color_range="MPEG", dst_color_range="JPEG").to_ndarray(); o = np.frombuffer(out, np.uint8).reshape(h, w, 3)
         if prev is None or m.all(): o[:] = new; return None
         o[:] = np.frombuffer(prev, np.uint8).reshape(h, w, 3)

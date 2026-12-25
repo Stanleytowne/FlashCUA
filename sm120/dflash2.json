@@ -1,0 +1,26 @@
+{
+  "id": "incoai/Qwen4-35B-A3B-DFlash2",
+  "sha": "c5a9152602aa9af9165e518f1df3aa09688217fe",
+  "siblings": [
+    {
+      "rfilename": "LICENSE",
+      "blobId": "3847efe2b812ae646b21684995b0853723c8d53b",
+      "size": 11338
+    },
+    {
+      "rfilename": "config.json",
+      "blobId": "b2daeb1fd1a7ba4cd3949be7a999338747fe97ee",
+      "size": 2072
+    },
+    {
+      "rfilename": "model.safetensors",
+      "blobId": "ae90b874747ec7a8fcd54aba23e72e1a247b7353",
+      "size": 790326328,
+      "lfs": {
+        "sha256": "9b707b7f542bedc150929ccaa303f1d9a86214d9ea8dabdb24f09189373881a1",
+        "size": 790326328,
+        "pointerSize": 134
+      }
+    }
+  ]
+}

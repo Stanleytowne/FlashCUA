@@ -4,6 +4,10 @@ import Foundation
 
 setvbuf(stdout, nil, _IOLBF, 0)
 _ = NSApplication.shared                                       // (capture needs the window server connection this makes)
+if Bundle.main.bundleIdentifier == "local.flashcua.h200" {
+    MainActor.assumeIsolated { H200Panel.run(Array(CommandLine.arguments.dropFirst())) }
+    exit(0)
+}
 var args = Array(CommandLine.arguments.dropFirst()); let mode = args.isEmpty ? "app" : args.removeFirst()
 func opt(_ n: String) -> String? { args.firstIndex(of: "--" + n).flatMap { $0 + 1 < args.count ? args[$0 + 1] : "" } }
 func num(_ n: String, _ d: Double) -> Double { opt(n).flatMap(Double.init) ?? d }

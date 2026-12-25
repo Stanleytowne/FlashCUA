@@ -1,7 +1,25 @@
 import XCTest
+import CoreGraphics
 @testable import Live
 
 final class PanelTests: XCTestCase {
+    func testPanelClearsClickInQuartzCoordinates() throws {
+        let screen = CGRect(x: 0, y: 0, width: 1920, height: 1080)
+        let visible = CGRect(x: 0, y: 64, width: 1920, height: 992)
+        var panel = CGRect(x: 734, y: 900, width: 452, height: 148)
+        func move(_ x: CGFloat, _ y: CGFloat) -> CGPoint? {
+            H200Panel.clearTarget(CGPoint(x: x, y: y), panel: panel, screen: screen, visible: visible)
+        }
+        XCTAssertNil(move(60, 65))
+        XCTAssertNil(move(960, 300))
+        panel.origin = try XCTUnwrap(move(960, 65))
+        XCTAssertTrue(visible.contains(panel))
+        XCTAssertNil(move(960, 65))
+        panel.origin = try XCTUnwrap(move(960, 920))
+        XCTAssertNil(move(960, 920))
+        XCTAssertEqual(panel.minY, 900)
+    }
+
     // Keep send and pause in a single actor turn. No screen, network or
     // microphone operation is allowed to start during these checks.
     func testEscapeThenReturnWhilePaused() async {

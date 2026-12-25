@@ -25,6 +25,14 @@ final class Eyes: NSObject, SCStreamOutput, SCStreamDelegate {
     // A pause or display change can arrive while either ScreenCaptureKit call
     // is suspended. Only the current start may publish a frame or its geometry.
     private var captureID = 0
+    /// Deterministic in-memory check for the private panel. Never opens a display stream.
+    func useTestImage(_ buffer: CVPixelBuffer) {
+        lock.lock(); defer { lock.unlock() }
+        precondition(!open && stream == nil && area == .zero)
+        newest = buffer
+        shownAt = Clock.ms()
+        again = true
+    }
     private func begin() -> Int {
         lock.lock(); defer { lock.unlock() }
         captureID += 1

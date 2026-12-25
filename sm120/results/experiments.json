@@ -1,0 +1,3407 @@
+[
+  {
+    "profile": "mtpA",
+    "engine_overrides": {
+      "FC_MOE_BACKEND": "triton",
+      "FC_PREFILL": "cutlass",
+      "FC_MTP": "5",
+      "FC_DRAFT_TEMP": "0.75",
+      "FC_NV": "1",
+      "FC_PROPOSAL": "64",
+      "FC_CLUSTER": "0",
+      "FC_LINEAR": "s8"
+    },
+    "ready_s": 402.0,
+    "heartbeat_ms": {
+      "down_ms": 1,
+      "up_ms": 2
+    },
+    "service_class": 0,
+    "decode_tps": {
+      "all": 590.45,
+      "non_aim": 562.85,
+      "aim": 794.45,
+      "replay": 645.53,
+      "clicks": 523.1,
+      "keys": 554.49,
+      "fresh": 476.74
+    },
+    "fresh_request": {
+      "cached": {
+        "n": 36,
+        "median": 1088.0,
+        "mean": 1088.0,
+        "p95": 1088.0
+      },
+      "uncached_tokens": {
+        "n": 36,
+        "median": 1526.0,
+        "mean": 1525.889,
+        "p95": 1528.0
+      },
+      "server_first_ms": {
+        "n": 36,
+        "median": 131.321,
+        "mean": 132.704,
+        "p95": 148.163
+      }
+    },
+    "turns": 219,
+    "tokens_after_first": 10140,
+    "ms_after_first": 17173.262,
+    "action_ms": {
+      "n": 188,
+      "median": 199.083,
+      "mean": 222.133,
+      "p95": 354.915
+    },
+    "server_ms": {
+      "n": 132,
+      "median": 190.565,
+      "mean": 206.534,
+      "p95": 333.194
+    },
+    "network_and_queue_ms": {
+      "n": 132,
+      "median": 26.455,
+      "mean": 28.49,
+      "p95": 51.638
+    },
+    "counts": {
+      "aim_hits": 60,
+      "aim_planned": 60,
+      "aim_sessions": 2,
+      "aim_completed": 2,
+      "replay_invalid": 0,
+      "replay_25px": 25,
+      "replay_valid_clicks": 36,
+      "workspaces": 8,
+      "completed": 8,
+      "clean": 6,
+      "repeats": 4,
+      "misses": 0,
+      "editors": 3,
+      "editor_delay": 1,
+      "saved_delay": 1,
+      "repeated_typing_delay": 0,
+      "repeated_save_delay": 1,
+      "editor_key": 1,
+      "repeated_save_key": 1,
+      "editor_type": 1,
+      "repeated_typing_type": 1,
+      "fresh_invalid": 1,
+      "fresh_25px": 21,
+      "fresh_valid_clicks": 34
+    }
+  },
+  {
+    "profile": "mtpB",
+    "engine_overrides": {
+      "FC_MOE_BACKEND": "triton",
+      "FC_PREFILL": "cutlass",
+      "FC_MTP": "7",
+      "FC_DRAFT_TEMP": "0.75",
+      "FC_NV": "1",
+      "FC_PROPOSAL": "64",
+      "FC_CLUSTER": "0",
+      "FC_LINEAR": "s8"
+    },
+    "ready_s": 114.0,
+    "heartbeat_ms": {
+      "down_ms": 1,
+      "up_ms": 2
+    },
+    "service_class": 0,
+    "decode_tps": {
+      "all": 551.15,
+      "non_aim": 507.43,
+      "aim": 909.28,
+      "replay": 675.75,
+      "clicks": 518.96,
+      "keys": 467.48,
+      "fresh": 409.02
+    },
+    "fresh_request": {
+      "cached": {
+        "n": 36,
+        "median": 1152.0,
+        "mean": 1152.0,
+        "p95": 1152.0
+      },
+      "uncached_tokens": {
+        "n": 36,
+        "median": 1462.0,
+        "mean": 1461.889,
+        "p95": 1464.0
+      },
+      "server_first_ms": {
+        "n": 36,
+        "median": 130.337,
+        "mean": 133.664,
+        "p95": 160.526
+      }
+    },
+    "turns": 219,
+    "tokens_after_first": 8168,
+    "ms_after_first": 14819.938,
+    "action_ms": {
+      "n": 188,
+      "median": 194.151,
+      "mean": 216.366,
+      "p95": 336.078
+    },
+    "server_ms": {
+      "n": 132,
+      "median": 183.498,
+      "mean": 192.941,
+      "p95": 319.046
+    },
+    "network_and_queue_ms": {
+      "n": 132,
+      "median": 29.12,
+      "mean": 31.679,
+      "p95": 59.582
+    },
+    "counts": {
+      "aim_hits": 60,
+      "aim_planned": 60,
+      "aim_sessions": 2,
+      "aim_completed": 2,
+      "replay_invalid": 0,
+      "replay_25px": 24,
+      "replay_valid_clicks": 35,
+      "workspaces": 8,
+      "completed": 7,
+      "clean": 6,
+      "repeats": 1,
+      "misses": 0,
+      "editors": 3,
+      "editor_delay": 1,
+      "saved_delay": 1,
+      "repeated_typing_delay": 0,
+      "repeated_save_delay": 1,
+      "editor_key": 1,
+      "repeated_save_key": 1,
+      "editor_type": 1,
+      "repeated_typing_type": 1,
+      "fresh_invalid": 0,
+      "fresh_25px": 25,
+      "fresh_valid_clicks": 35
+    }
+  },
+  {
+    "profile": "mtpD",
+    "engine_overrides": {
+      "FC_MOE_BACKEND": "triton",
+      "FC_PREFILL": "cutlass",
+      "FC_MTP": "5",
+      "FC_DRAFT_TEMP": "0.75",
+      "FC_NV": "1",
+      "FC_PROPOSAL": "64",
+      "FC_CLUSTER": "0",
+      "FC_LINEAR": "s8",
+      "FC_NARROW_WARM": "1",
+      "FC_HEAD": "s8r",
+      "FC_HEAD_MODE": "1",
+      "FC_HEAD_ROWS": "256",
+      "FC_HEAD_TOPK": "fi"
+    },
+    "ready_s": 76.0,
+    "heartbeat_ms": {
+      "down_ms": 1,
+      "up_ms": 2
+    },
+    "service_class": 0,
+    "decode_tps": {
+      "all": 538.93,
+      "non_aim": 504.77,
+      "aim": 732.96,
+      "replay": 579.9,
+      "clicks": 508.77,
+      "keys": 474.93,
+      "fresh": 489.92
+    },
+    "fresh_request": {
+      "cached": {
+        "n": 36,
+        "median": 1088.0,
+        "mean": 1088.0,
+        "p95": 1088.0
+      },
+      "uncached_tokens": {
+        "n": 36,
+        "median": 1526.0,
+        "mean": 1525.889,
+        "p95": 1528.0
+      },
+      "server_first_ms": {
+        "n": 36,
+        "median": 128.738,
+        "mean": 132.425,
+        "p95": 153.68
+      }
+    },
+    "turns": 219,
+    "tokens_after_first": 7420,
+    "ms_after_first": 13767.904,
+    "action_ms": {
+      "n": 188,
+      "median": 199.322,
+      "mean": 211.857,
+      "p95": 317.555
+    },
+    "server_ms": {
+      "n": 132,
+      "median": 164.708,
+      "mean": 179.775,
+      "p95": 281.282
+    },
+    "network_and_queue_ms": {
+      "n": 132,
+      "median": 32.197,
+      "mean": 39.834,
+      "p95": 75.539
+    },
+    "counts": {
+      "aim_hits": 60,
+      "aim_planned": 60,
+      "aim_sessions": 2,
+      "aim_completed": 2,
+      "replay_invalid": 0,
+      "replay_25px": 23,
+      "replay_valid_clicks": 34,
+      "workspaces": 8,
+      "completed": 8,
+      "clean": 7,
+      "repeats": 2,
+      "misses": 0,
+      "editors": 3,
+      "editor_delay": 1,
+      "saved_delay": 1,
+      "repeated_typing_delay": 0,
+      "repeated_save_delay": 1,
+      "editor_key": 1,
+      "repeated_save_key": 0,
+      "editor_type": 1,
+      "repeated_typing_type": 1,
+      "fresh_invalid": 0,
+      "fresh_25px": 26,
+      "fresh_valid_clicks": 35
+    }
+  },
+  {
+    "profile": "mtpE",
+    "engine_overrides": {
+      "FC_MOE_BACKEND": "triton",
+      "FC_PREFILL": "cutlass",
+      "FC_MTP": "5",
+      "FC_DRAFT_TEMP": "0.75",
+      "FC_NV": "1",
+      "FC_PROPOSAL": "64",
+      "FC_CLUSTER": "0",
+      "FC_NARROW_WARM": "1"
+    },
+    "ready_s": 72.0,
+    "heartbeat_ms": {
+      "down_ms": 1,
+      "up_ms": 2
+    },
+    "service_class": 0,
+    "decode_tps": {
+      "all": 494.15,
+      "non_aim": 453.36,
+      "aim": 748.07,
+      "replay": 540.65,
+      "clicks": 469.9,
+      "keys": 435.11,
+      "fresh": 425.38
+    },
+    "fresh_request": {
+      "cached": {
+        "n": 36,
+        "median": 1088.0,
+        "mean": 1088.0,
+        "p95": 1088.0
+      },
+      "uncached_tokens": {
+        "n": 36,
+        "median": 1526.0,
+        "mean": 1525.889,
+        "p95": 1528.0
+      },
+      "server_first_ms": {
+        "n": 36,
+        "median": 128.836,
+        "mean": 132.013,
+        "p95": 151.391
+      }
+    },
+    "turns": 219,
+    "tokens_after_first": 7413,
+    "ms_after_first": 15001.592,
+    "action_ms": {
+      "n": 188,
+      "median": 198.6,
+      "mean": 215.474,
+      "p95": 327.369
+    },
+    "server_ms": {
+      "n": 132,
+      "median": 167.457,
+      "mean": 184.803,
+      "p95": 295.802
+    },
+    "network_and_queue_ms": {
+      "n": 132,
+      "median": 28.211,
+      "mean": 34.765,
+      "p95": 52.981
+    },
+    "counts": {
+      "aim_hits": 60,
+      "aim_planned": 60,
+      "aim_sessions": 2,
+      "aim_completed": 2,
+      "replay_invalid": 0,
+      "replay_25px": 22,
+      "replay_valid_clicks": 34,
+      "workspaces": 8,
+      "completed": 8,
+      "clean": 7,
+      "repeats": 2,
+      "misses": 0,
+      "editors": 3,
+      "editor_delay": 1,
+      "saved_delay": 1,
+      "repeated_typing_delay": 0,
+      "repeated_save_delay": 0,
+      "editor_key": 1,
+      "repeated_save_key": 1,
+      "editor_type": 1,
+      "repeated_typing_type": 1,
+      "fresh_invalid": 0,
+      "fresh_25px": 24,
+      "fresh_valid_clicks": 36
+    }
+  },
+  {
+    "profile": "mtpF",
+    "engine_overrides": {
+      "FC_MOE_BACKEND": "triton",
+      "FC_PREFILL": "cutlass",
+      "FC_MTP": "5",
+      "FC_DRAFT_TEMP": "0.75",
+      "FC_NV": "1",
+      "FC_PROPOSAL": "64",
+      "FC_CLUSTER": "0",
+      "FC_LINEAR": "s8",
+      "FC_NARROW_WARM": "1",
+      "FC_HEAD": "s4r",
+      "FC_HEAD_MODE": "1",
+      "FC_HEAD_ROWS": "1024",
+      "FC_HEAD_TOPK": "fi"
+    },
+    "ready_s": 96.0,
+    "heartbeat_ms": {
+      "down_ms": 1,
+      "up_ms": 2
+    },
+    "service_class": 5,
+    "decode_tps": {
+      "all": 560.19,
+      "non_aim": 531.33,
+      "aim": 733.22,
+      "replay": 601.94,
+      "clicks": 560.25,
+      "keys": 494.43,
+      "fresh": 496.63
+    },
+    "fresh_request": {
+      "cached": {
+        "n": 36,
+        "median": 1088.0,
+        "mean": 1088.0,
+        "p95": 1088.0
+      },
+      "uncached_tokens": {
+        "n": 36,
+        "median": 1526.0,
+        "mean": 1525.889,
+        "p95": 1528.0
+      },
+      "server_first_ms": {
+        "n": 36,
+        "median": 127.854,
+        "mean": 131.789,
+        "p95": 152.1
+      }
+    },
+    "turns": 220,
+    "tokens_after_first": 7184,
+    "ms_after_first": 12824.333,
+    "action_ms": {
+      "n": 188,
+      "median": 197.064,
+      "mean": 205.015,
+      "p95": 292.7
+    },
+    "server_ms": {
+      "n": 132,
+      "median": 169.881,
+      "mean": 176.08,
+      "p95": 261.044
+    },
+    "network_and_queue_ms": {
+      "n": 132,
+      "median": 28.323,
+      "mean": 32.52,
+      "p95": 63.796
+    },
+    "counts": {
+      "aim_hits": 60,
+      "aim_planned": 60,
+      "aim_sessions": 2,
+      "aim_completed": 2,
+      "replay_invalid": 0,
+      "replay_25px": 22,
+      "replay_valid_clicks": 32,
+      "workspaces": 8,
+      "completed": 8,
+      "clean": 5,
+      "repeats": 6,
+      "misses": 0,
+      "editors": 3,
+      "editor_delay": 1,
+      "saved_delay": 1,
+      "repeated_typing_delay": 0,
+      "repeated_save_delay": 1,
+      "editor_key": 1,
+      "repeated_save_key": 1,
+      "editor_type": 1,
+      "repeated_typing_type": 1,
+      "fresh_invalid": 1,
+      "fresh_25px": 23,
+      "fresh_valid_clicks": 35
+    }
+  },
+  {
+    "profile": "mtpG",
+    "engine_overrides": {
+      "FC_MOE_BACKEND": "triton",
+      "FC_PREFILL": "cutlass",
+      "FC_MTP": "5",
+      "FC_DRAFT_TEMP": "0.75",
+      "FC_NV": "1",
+      "FC_PROPOSAL": "64",
+      "FC_CLUSTER": "0",
+      "FC_LINEAR": "s8",
+      "FC_NARROW_WARM": "1",
+      "FC_HEAD": "s4r",
+      "FC_HEAD_MODE": "1",
+      "FC_HEAD_ROWS": "1024",
+      "FC_HEAD_TOPK": "fi",
+      "FC_DRAFT_W4": "1",
+      "FC_SCALE": "fit",
+      "FC_NUMA": "1",
+      "FC_STAGE_META": "1"
+    },
+    "ready_s": 78.0,
+    "heartbeat_ms": {
+      "down_ms": 1,
+      "up_ms": 2
+    },
+    "service_class": 5,
+    "decode_tps": {
+      "all": 610.73,
+      "non_aim": 552.13,
+      "aim": 902.84,
+      "replay": 606.27,
+      "clicks": 558.04,
+      "keys": 531.18,
+      "fresh": 526.47
+    },
+    "fresh_request": {
+      "cached": {
+        "n": 36,
+        "median": 1088.0,
+        "mean": 1088.0,
+        "p95": 1088.0
+      },
+      "uncached_tokens": {
+        "n": 36,
+        "median": 1526.0,
+        "mean": 1525.889,
+        "p95": 1528.0
+      },
+      "server_first_ms": {
+        "n": 36,
+        "median": 126.648,
+        "mean": 130.489,
+        "p95": 150.124
+      }
+    },
+    "turns": 219,
+    "tokens_after_first": 6599,
+    "ms_after_first": 10805.098,
+    "action_ms": {
+      "n": 188,
+      "median": 186.939,
+      "mean": 198.748,
+      "p95": 316.843
+    },
+    "server_ms": {
+      "n": 132,
+      "median": 166.868,
+      "mean": 179.291,
+      "p95": 285.936
+    },
+    "network_and_queue_ms": {
+      "n": 132,
+      "median": 30.728,
+      "mean": 34.517,
+      "p95": 70.599
+    },
+    "counts": {
+      "aim_hits": 60,
+      "aim_planned": 60,
+      "aim_sessions": 2,
+      "aim_completed": 2,
+      "replay_invalid": 0,
+      "replay_25px": 21,
+      "replay_valid_clicks": 33,
+      "workspaces": 8,
+      "completed": 8,
+      "clean": 7,
+      "repeats": 2,
+      "misses": 0,
+      "editors": 3,
+      "editor_delay": 1,
+      "saved_delay": 1,
+      "repeated_typing_delay": 0,
+      "repeated_save_delay": 1,
+      "editor_key": 1,
+      "repeated_save_key": 1,
+      "editor_type": 1,
+      "repeated_typing_type": 1,
+      "fresh_invalid": 0,
+      "fresh_25px": 23,
+      "fresh_valid_clicks": 35
+    }
+  },
+  {
+    "profile": "mtpH",
+    "engine_overrides": {
+      "FC_MOE_BACKEND": "triton",
+      "FC_PREFILL": "cutlass",
+      "FC_MTP": "5",
+      "FC_DRAFT_TEMP": "0.75",
+      "FC_NV": "1",
+      "FC_PROPOSAL": "64",
+      "FC_CLUSTER": "0",
+      "FC_LINEAR": "s8",
+      "FC_NARROW_WARM": "1",
+      "FC_HEAD": "s4r",
+      "FC_HEAD_MODE": "1",
+      "FC_HEAD_ROWS": "1024",
+      "FC_HEAD_TOPK": "fi",
+      "FC_DRAFT_W4": "1",
+      "FC_SCALE": "fit",
+      "FC_NUMA": "1",
+      "FC_STAGE_META": "1",
+      "FC_PROMPT_LINEAR": "int8"
+    },
+    "ready_s": 91.0,
+    "heartbeat_ms": {
+      "down_ms": 1,
+      "up_ms": 2
+    },
+    "service_class": 5,
+    "decode_tps": {
+      "all": 598.24,
+      "non_aim": 553.81,
+      "aim": 947.02,
+      "replay": 605.44,
+      "clicks": 527.75,
+      "keys": 510.2,
+      "fresh": 574.8
+    },
+    "fresh_request": {
+      "cached": {
+        "n": 36,
+        "median": 1088.0,
+        "mean": 1088.0,
+        "p95": 1088.0
+      },
+      "uncached_tokens": {
+        "n": 36,
+        "median": 1526.0,
+        "mean": 1525.889,
+        "p95": 1528.0
+      },
+      "server_first_ms": {
+        "n": 36,
+        "median": 123.302,
+        "mean": 127.117,
+        "p95": 143.546
+      }
+    },
+    "turns": 227,
+    "tokens_after_first": 8877,
+    "ms_after_first": 14838.502,
+    "action_ms": {
+      "n": 195,
+      "median": 188.24,
+      "mean": 212.465,
+      "p95": 333.3
+    },
+    "server_ms": {
+      "n": 132,
+      "median": 162.015,
+      "mean": 186.5,
+      "p95": 301.212
+    },
+    "network_and_queue_ms": {
+      "n": 132,
+      "median": 29.598,
+      "mean": 33.55,
+      "p95": 80.263
+    },
+    "counts": {
+      "aim_hits": 60,
+      "aim_planned": 60,
+      "aim_sessions": 2,
+      "aim_completed": 2,
+      "replay_invalid": 0,
+      "replay_25px": 23,
+      "replay_valid_clicks": 35,
+      "workspaces": 8,
+      "completed": 6,
+      "clean": 5,
+      "repeats": 2,
+      "misses": 0,
+      "editors": 3,
+      "editor_delay": 1,
+      "saved_delay": 1,
+      "repeated_typing_delay": 0,
+      "repeated_save_delay": 0,
+      "editor_key": 1,
+      "repeated_save_key": 1,
+      "editor_type": 1,
+      "repeated_typing_type": 1,
+      "fresh_invalid": 0,
+      "fresh_25px": 25,
+      "fresh_valid_clicks": 34
+    }
+  },
+  {
+    "profile": "mtpI",
+    "engine_overrides": {
+      "FC_MOE_BACKEND": "triton",
+      "FC_PREFILL": "cutlass",
+      "FC_MTP": "5",
+      "FC_DRAFT_TEMP": "0.75",
+      "FC_NV": "1",
+      "FC_PROPOSAL": "64",
+      "FC_CLUSTER": "3",
+      "FC_MIX8": "1",
+      "FC_LINEAR": "s8",
+      "FC_NARROW_WARM": "1",
+      "FC_HEAD": "s4r",
+      "FC_HEAD_MODE": "1",
+      "FC_HEAD_ROWS": "1024",
+      "FC_HEAD_TOPK": "fi",
+      "FC_DRAFT_W4": "1",
+      "FC_SCALE": "fit",
+      "FC_NUMA": "1",
+      "FC_STAGE_META": "1",
+      "FC_PROMPT_LINEAR": "int8"
+    },
+    "ready_s": 79.0,
+    "heartbeat_ms": {
+      "down_ms": 1,
+      "up_ms": 2
+    },
+    "service_class": 5,
+    "decode_tps": {
+      "all": 652.05,
+      "non_aim": 597.44,
+      "aim": 932.08,
+      "replay": 666.63,
+      "clicks": 658.27,
+      "keys": 547.42,
+      "fresh": 561.26
+    },
+    "fresh_request": {
+      "cached": {
+        "n": 36,
+        "median": 1088.0,
+        "mean": 1088.0,
+        "p95": 1088.0
+      },
+      "uncached_tokens": {
+        "n": 36,
+        "median": 1526.0,
+        "mean": 1525.889,
+        "p95": 1528.0
+      },
+      "server_first_ms": {
+        "n": 36,
+        "median": 122.622,
+        "mean": 125.806,
+        "p95": 142.665
+      }
+    },
+    "turns": 219,
+    "tokens_after_first": 7356,
+    "ms_after_first": 11281.336,
+    "action_ms": {
+      "n": 188,
+      "median": 182.664,
+      "mean": 189.757,
+      "p95": 271.642
+    },
+    "server_ms": {
+      "n": 132,
+      "median": 159.039,
+      "mean": 168.718,
+      "p95": 245.886
+    },
+    "network_and_queue_ms": {
+      "n": 132,
+      "median": 24.426,
+      "mean": 27.065,
+      "p95": 46.259
+    },
+    "counts": {
+      "aim_hits": 60,
+      "aim_planned": 60,
+      "aim_sessions": 2,
+      "aim_completed": 2,
+      "replay_invalid": 0,
+      "replay_25px": 23,
+      "replay_valid_clicks": 32,
+      "workspaces": 8,
+      "completed": 8,
+      "clean": 7,
+      "repeats": 1,
+      "misses": 0,
+      "editors": 3,
+      "editor_delay": 1,
+      "saved_delay": 1,
+      "repeated_typing_delay": 1,
+      "repeated_save_delay": 0,
+      "editor_key": 1,
+      "repeated_save_key": 1,
+      "editor_type": 1,
+      "repeated_typing_type": 1,
+      "fresh_invalid": 0,
+      "fresh_25px": 23,
+      "fresh_valid_clicks": 34
+    }
+  },
+  {
+    "profile": "mtpJ",
+    "engine_overrides": {
+      "FC_MOE_BACKEND": "triton",
+      "FC_PREFILL": "b12x",
+      "FC_MTP": "5",
+      "FC_DRAFT_TEMP": "0.75",
+      "FC_NV": "1",
+      "FC_PROPOSAL": "64",
+      "FC_CLUSTER": "3",
+      "FC_MIX8": "1",
+      "FC_LINEAR": "s8",
+      "FC_NARROW_WARM": "1",
+      "FC_HEAD": "s4r",
+      "FC_HEAD_MODE": "1",
+      "FC_HEAD_ROWS": "1024",
+      "FC_HEAD_TOPK": "fi",
+      "FC_DRAFT_W4": "1",
+      "FC_SCALE": "fit",
+      "FC_NUMA": "1",
+      "FC_STAGE_META": "1",
+      "FC_PROMPT_LINEAR": "int8",
+      "FC_CONTEXT": "1",
+      "FC_CONTEXT_CHECK": "15"
+    },
+    "ready_s": 101.0,
+    "heartbeat_ms": {
+      "down_ms": 1,
+      "up_ms": 2
+    },
+    "service_class": 5,
+    "decode_tps": {
+      "all": 674.71,
+      "non_aim": 624.86,
+      "aim": 943.0,
+      "replay": 668.27,
+      "clicks": 553.31,
+      "keys": 647.74,
+      "fresh": 569.74
+    },
+    "fresh_request": {
+      "cached": {
+        "n": 36,
+        "median": 1088.0,
+        "mean": 1088.0,
+        "p95": 1088.0
+      },
+      "uncached_tokens": {
+        "n": 36,
+        "median": 1526.0,
+        "mean": 1525.889,
+        "p95": 1528.0
+      },
+      "server_first_ms": {
+        "n": 36,
+        "median": 124.827,
+        "mean": 127.055,
+        "p95": 148.114
+      }
+    },
+    "turns": 220,
+    "tokens_after_first": 10572,
+    "ms_after_first": 15669.065,
+    "action_ms": {
+      "n": 188,
+      "median": 194.297,
+      "mean": 217.824,
+      "p95": 362.339
+    },
+    "server_ms": {
+      "n": 132,
+      "median": 164.761,
+      "mean": 196.37,
+      "p95": 321.835
+    },
+    "network_and_queue_ms": {
+      "n": 132,
+      "median": 29.635,
+      "mean": 33.352,
+      "p95": 68.085
+    },
+    "counts": {
+      "aim_hits": 60,
+      "aim_planned": 60,
+      "aim_sessions": 2,
+      "aim_completed": 2,
+      "replay_invalid": 2,
+      "replay_25px": 21,
+      "replay_valid_clicks": 31,
+      "workspaces": 8,
+      "completed": 7,
+      "clean": 7,
+      "repeats": 0,
+      "misses": 0,
+      "editors": 3,
+      "editor_delay": 1,
+      "saved_delay": 1,
+      "repeated_typing_delay": 0,
+      "repeated_save_delay": 1,
+      "editor_key": 1,
+      "repeated_save_key": 1,
+      "editor_type": 1,
+      "repeated_typing_type": 1,
+      "fresh_invalid": 1,
+      "fresh_25px": 23,
+      "fresh_valid_clicks": 33
+    }
+  },
+  {
+    "profile": "mtpK",
+    "engine_overrides": {
+      "FC_MOE_BACKEND": "triton",
+      "FC_PREFILL": "cutlass",
+      "FC_MTP": "5",
+      "FC_DRAFT_TEMP": "0.75",
+      "FC_NV": "1",
+      "FC_PROPOSAL": "-1",
+      "FC_PROPOSAL_EN": "3072",
+      "FC_PROPOSAL_ZH": "2048",
+      "FC_CLUSTER": "3",
+      "FC_MIX8": "1",
+      "FC_LINEAR": "s8",
+      "FC_NARROW_WARM": "1",
+      "FC_HEAD": "s4r",
+      "FC_HEAD_MODE": "1",
+      "FC_HEAD_ROWS": "1024",
+      "FC_HEAD_TOPK": "fi",
+      "FC_DRAFT_W4": "1",
+      "FC_SCALE": "fit",
+      "FC_NUMA": "1",
+      "FC_STAGE_META": "1",
+      "FC_PROMPT_LINEAR": "int8",
+      "FC_CONTEXT": "1",
+      "FC_FUSED_ROUTE": "0",
+      "FC_LOAD_THREADS": "2"
+    },
+    "ready_s": 104.0,
+    "heartbeat_ms": {
+      "down_ms": 1,
+      "up_ms": 2
+    },
+    "service_class": 5,
+    "decode_tps": {
+      "all": 558.24,
+      "non_aim": 512.87,
+      "aim": 909.34,
+      "replay": 630.29,
+      "clicks": 514.02,
+      "keys": 461.16,
+      "fresh": 515.52
+    },
+    "fresh_request": {
+      "cached": {
+        "n": 36,
+        "median": 1088.0,
+        "mean": 1088.0,
+        "p95": 1088.0
+      },
+      "uncached_tokens": {
+        "n": 36,
+        "median": 1526.0,
+        "mean": 1525.889,
+        "p95": 1528.0
+      },
+      "server_first_ms": {
+        "n": 36,
+        "median": 125.921,
+        "mean": 126.973,
+        "p95": 145.328
+      }
+    },
+    "turns": 219,
+    "tokens_after_first": 7977,
+    "ms_after_first": 14289.466,
+    "action_ms": {
+      "n": 188,
+      "median": 183.29,
+      "mean": 203.925,
+      "p95": 314.034
+    },
+    "server_ms": {
+      "n": 132,
+      "median": 157.082,
+      "mean": 175.732,
+      "p95": 294.633
+    },
+    "network_and_queue_ms": {
+      "n": 132,
+      "median": 27.003,
+      "mean": 33.518,
+      "p95": 56.149
+    },
+    "counts": {
+      "aim_hits": 60,
+      "aim_planned": 60,
+      "aim_sessions": 2,
+      "aim_completed": 2,
+      "replay_invalid": 0,
+      "replay_25px": 20,
+      "replay_valid_clicks": 31,
+      "workspaces": 8,
+      "completed": 8,
+      "clean": 6,
+      "repeats": 4,
+      "misses": 0,
+      "editors": 3,
+      "editor_delay": 1,
+      "saved_delay": 1,
+      "repeated_typing_delay": 0,
+      "repeated_save_delay": 1,
+      "editor_key": 1,
+      "repeated_save_key": 1,
+      "editor_type": 1,
+      "repeated_typing_type": 1,
+      "fresh_invalid": 1,
+      "fresh_25px": 23,
+      "fresh_valid_clicks": 34
+    }
+  },
+  {
+    "profile": "mtpL",
+    "engine_overrides": {
+      "FC_MOE_BACKEND": "triton",
+      "FC_PREFILL": "cutlass",
+      "FC_MTP": "5",
+      "FC_DRAFT_TEMP": "0.75",
+      "FC_NV": "1",
+      "FC_PROPOSAL": "64",
+      "FC_CLUSTER": "3",
+      "FC_MIX8": "1",
+      "FC_LINEAR": "s8",
+      "FC_NARROW_WARM": "1",
+      "FC_HEAD": "s4r",
+      "FC_HEAD_MODE": "1",
+      "FC_HEAD_ROWS": "1024",
+      "FC_HEAD_TOPK": "fi",
+      "FC_DRAFT_W4": "1",
+      "FC_SCALE": "fit",
+      "FC_NUMA": "1",
+      "FC_STAGE_META": "1",
+      "FC_PROMPT_LINEAR": "int8",
+      "FC_FUSED_ROUTE": "0",
+      "FC_CONTEXT": "1",
+      "FC_KV8": "1"
+    },
+    "ready_s": 75.0,
+    "heartbeat_ms": {
+      "down_ms": 1,
+      "up_ms": 2
+    },
+    "service_class": 5,
+    "decode_tps": {
+      "all": 662.49,
+      "non_aim": 607.38,
+      "aim": 956.22,
+      "replay": 659.06,
+      "clicks": 572.75,
+      "keys": 633.48,
+      "fresh": 560.64
+    },
+    "fresh_request": {
+      "cached": {
+        "n": 36,
+        "median": 0.0,
+        "mean": 0.0,
+        "p95": 0.0
+      },
+      "uncached_tokens": {
+        "n": 36,
+        "median": 2614.0,
+        "mean": 2613.889,
+        "p95": 2616.0
+      },
+      "server_first_ms": {
+        "n": 36,
+        "median": 143.857,
+        "mean": 147.283,
+        "p95": 165.87
+      }
+    },
+    "turns": 219,
+    "tokens_after_first": 7096,
+    "ms_after_first": 10711.088,
+    "action_ms": {
+      "n": 188,
+      "median": 189.815,
+      "mean": 203.022,
+      "p95": 320.645
+    },
+    "server_ms": {
+      "n": 132,
+      "median": 169.44,
+      "mean": 176.544,
+      "p95": 281.568
+    },
+    "network_and_queue_ms": {
+      "n": 132,
+      "median": 26.731,
+      "mean": 35.373,
+      "p95": 61.254
+    },
+    "counts": {
+      "aim_hits": 60,
+      "aim_planned": 60,
+      "aim_sessions": 2,
+      "aim_completed": 2,
+      "replay_invalid": 0,
+      "replay_25px": 22,
+      "replay_valid_clicks": 33,
+      "workspaces": 8,
+      "completed": 8,
+      "clean": 8,
+      "repeats": 0,
+      "misses": 0,
+      "editors": 3,
+      "editor_delay": 1,
+      "saved_delay": 1,
+      "repeated_typing_delay": 0,
+      "repeated_save_delay": 0,
+      "editor_key": 1,
+      "repeated_save_key": 1,
+      "editor_type": 1,
+      "repeated_typing_type": 1,
+      "fresh_invalid": 0,
+      "fresh_25px": 25,
+      "fresh_valid_clicks": 35
+    }
+  },
+  {
+    "profile": "mtpM",
+    "engine_overrides": {
+      "FC_MOE_BACKEND": "triton",
+      "FC_PREFILL": "cutlass",
+      "FC_MTP": "5",
+      "FC_DRAFT_TEMP": "0.75",
+      "FC_NV": "1",
+      "FC_PROPOSAL": "64",
+      "FC_CLUSTER": "3",
+      "FC_MIX8": "1",
+      "FC_LINEAR": "w6",
+      "FC_NARROW_WARM": "1",
+      "FC_HEAD": "s4r",
+      "FC_HEAD_MODE": "1",
+      "FC_HEAD_ROWS": "1024",
+      "FC_HEAD_TOPK": "fi",
+      "FC_DRAFT_W4": "1",
+      "FC_SCALE": "fit",
+      "FC_NUMA": "1",
+      "FC_STAGE_META": "1",
+      "FC_PROMPT_LINEAR": "int8",
+      "FC_FUSED_ROUTE": "0",
+      "FC_CONTEXT": "1",
+      "FC_BULK": "1",
+      "FC_LOAD_CHECK": "37"
+    },
+    "ready_s": 99.0,
+    "heartbeat_ms": {
+      "down_ms": 1,
+      "up_ms": 2
+    },
+    "service_class": 5,
+    "decode_tps": {
+      "all": 649.4,
+      "non_aim": 598.04,
+      "aim": 972.94,
+      "replay": 646.68,
+      "clicks": 612.21,
+      "keys": 560.49,
+      "fresh": 596.56
+    },
+    "fresh_request": {
+      "cached": {
+        "n": 36,
+        "median": 1088.0,
+        "mean": 1088.0,
+        "p95": 1088.0
+      },
+      "uncached_tokens": {
+        "n": 36,
+        "median": 1526.0,
+        "mean": 1525.889,
+        "p95": 1528.0
+      },
+      "server_first_ms": {
+        "n": 36,
+        "median": 131.67,
+        "mean": 128.171,
+        "p95": 144.98
+      }
+    },
+    "turns": 214,
+    "tokens_after_first": 7874,
+    "ms_after_first": 12125.113,
+    "action_ms": {
+      "n": 183,
+      "median": 180.38,
+      "mean": 199.986,
+      "p95": 299.58
+    },
+    "server_ms": {
+      "n": 132,
+      "median": 159.548,
+      "mean": 175.352,
+      "p95": 271.164
+    },
+    "network_and_queue_ms": {
+      "n": 132,
+      "median": 30.344,
+      "mean": 34.802,
+      "p95": 58.5
+    },
+    "counts": {
+      "aim_hits": 60,
+      "aim_planned": 60,
+      "aim_sessions": 2,
+      "aim_completed": 2,
+      "replay_invalid": 0,
+      "replay_25px": 21,
+      "replay_valid_clicks": 32,
+      "workspaces": 8,
+      "completed": 7,
+      "clean": 5,
+      "repeats": 3,
+      "misses": 0,
+      "editors": 3,
+      "editor_delay": 1,
+      "saved_delay": 1,
+      "repeated_typing_delay": 1,
+      "repeated_save_delay": 0,
+      "editor_key": 1,
+      "repeated_save_key": 1,
+      "editor_type": 1,
+      "repeated_typing_type": 1,
+      "fresh_invalid": 0,
+      "fresh_25px": 26,
+      "fresh_valid_clicks": 36
+    }
+  },
+  {
+    "profile": "mtpN",
+    "engine_overrides": {
+      "FC_MOE_BACKEND": "triton",
+      "FC_PREFILL": "cutlass",
+      "FC_MTP": "6",
+      "FC_DRAFT_TEMP": "0.75",
+      "FC_NV": "1",
+      "FC_PROPOSAL": "64",
+      "FC_CLUSTER": "3",
+      "FC_MIX8": "1",
+      "FC_LINEAR": "w6",
+      "FC_NARROW_WARM": "1",
+      "FC_HEAD": "s4r",
+      "FC_HEAD_MODE": "1",
+      "FC_HEAD_ROWS": "1024",
+      "FC_HEAD_TOPK": "fi",
+      "FC_DRAFT_W4": "1",
+      "FC_SCALE": "fit",
+      "FC_NUMA": "1",
+      "FC_STAGE_META": "1",
+      "FC_PROMPT_LINEAR": "int8",
+      "FC_FUSED_ROUTE": "0",
+      "FC_CONTEXT": "1",
+      "FC_BULK": "1"
+    },
+    "ready_s": 89.0,
+    "heartbeat_ms": {
+      "down_ms": 1,
+      "up_ms": 2
+    },
+    "service_class": 5,
+    "decode_tps": {
+      "all": 649.45,
+      "non_aim": 630.54,
+      "aim": 938.17,
+      "replay": 745.38,
+      "clicks": 604.4,
+      "keys": 594.45,
+      "fresh": 566.78
+    },
+    "fresh_request": {
+      "cached": {
+        "n": 36,
+        "median": 1152.0,
+        "mean": 1152.0,
+        "p95": 1152.0
+      },
+      "uncached_tokens": {
+        "n": 36,
+        "median": 1462.0,
+        "mean": 1461.889,
+        "p95": 1464.0
+      },
+      "server_first_ms": {
+        "n": 36,
+        "median": 121.95,
+        "mean": 125.439,
+        "p95": 142.255
+      }
+    },
+    "turns": 232,
+    "tokens_after_first": 12288,
+    "ms_after_first": 18920.706,
+    "action_ms": {
+      "n": 196,
+      "median": 185.1,
+      "mean": 220.786,
+      "p95": 370.898
+    },
+    "server_ms": {
+      "n": 132,
+      "median": 179.009,
+      "mean": 191.84,
+      "p95": 292.665
+    },
+    "network_and_queue_ms": {
+      "n": 132,
+      "median": 25.572,
+      "mean": 37.738,
+      "p95": 70.386
+    },
+    "counts": {
+      "aim_hits": 60,
+      "aim_planned": 60,
+      "aim_sessions": 2,
+      "aim_completed": 2,
+      "replay_invalid": 0,
+      "replay_25px": 25,
+      "replay_valid_clicks": 36,
+      "workspaces": 8,
+      "completed": 8,
+      "clean": 6,
+      "repeats": 2,
+      "misses": 2,
+      "editors": 3,
+      "editor_delay": 1,
+      "saved_delay": 0,
+      "repeated_typing_delay": 0,
+      "repeated_save_delay": 0,
+      "editor_key": 1,
+      "repeated_save_key": 1,
+      "editor_type": 1,
+      "repeated_typing_type": 1,
+      "fresh_invalid": 1,
+      "fresh_25px": 24,
+      "fresh_valid_clicks": 34
+    }
+  },
+  {
+    "profile": "mtpO",
+    "engine_overrides": {
+      "FC_MOE_BACKEND": "triton",
+      "FC_PREFILL": "cutlass",
+      "FC_MTP": "5",
+      "FC_DRAFT_TEMP": "0.75",
+      "FC_NV": "1",
+      "FC_PROPOSAL": "64",
+      "FC_CLUSTER": "2",
+      "FC_MIX8": "2",
+      "FC_LINEAR": "w8",
+      "FC_NARROW_WARM": "1",
+      "FC_HEAD": "s4r",
+      "FC_HEAD_MODE": "1",
+      "FC_HEAD_ROWS": "1024",
+      "FC_HEAD_TOPK": "fi",
+      "FC_DRAFT_W4": "1",
+      "FC_SCALE": "fit",
+      "FC_NUMA": "1",
+      "FC_STAGE_META": "1",
+      "FC_PROMPT_LINEAR": "int8",
+      "FC_FUSED_ROUTE": "0",
+      "FC_CONTEXT": "1",
+      "FC_BULK": "1",
+      "FC_FI_VISION": "1"
+    },
+    "ready_s": 103.0,
+    "heartbeat_ms": {
+      "down_ms": 1,
+      "up_ms": 2
+    },
+    "service_class": 5,
+    "decode_tps": {
+      "all": 676.85,
+      "non_aim": 639.95,
+      "aim": 953.58,
+      "replay": 794.12,
+      "clicks": 605.2,
+      "keys": 530.57,
+      "fresh": 533.63
+    },
+    "fresh_request": {
+      "cached": {
+        "n": 36,
+        "median": 1088.0,
+        "mean": 1088.0,
+        "p95": 1088.0
+      },
+      "uncached_tokens": {
+        "n": 36,
+        "median": 1526.0,
+        "mean": 1525.889,
+        "p95": 1528.0
+      },
+      "server_first_ms": {
+        "n": 36,
+        "median": 122.279,
+        "mean": 127.352,
+        "p95": 146.976
+      },
+      "prompt_to_first_ms": {
+        "n": 36,
+        "median": 94.172,
+        "mean": 93.299,
+        "p95": 96.42
+      }
+    },
+    "turns": 219,
+    "tokens_after_first": 8796,
+    "ms_after_first": 12995.41,
+    "action_ms": {
+      "n": 188,
+      "median": 202.9,
+      "mean": 264.745,
+      "p95": 343.502
+    },
+    "server_ms": {
+      "n": 132,
+      "median": 173.212,
+      "mean": 248.442,
+      "p95": 306.589
+    },
+    "network_and_queue_ms": {
+      "n": 132,
+      "median": 35.263,
+      "mean": 42.355,
+      "p95": 103.005
+    },
+    "counts": {
+      "aim_hits": 60,
+      "aim_planned": 60,
+      "aim_sessions": 2,
+      "aim_completed": 2,
+      "replay_invalid": 1,
+      "replay_25px": 25,
+      "replay_valid_clicks": 34,
+      "workspaces": 8,
+      "completed": 8,
+      "clean": 7,
+      "repeats": 1,
+      "misses": 0,
+      "editors": 3,
+      "editor_delay": 1,
+      "saved_delay": 1,
+      "repeated_typing_delay": 0,
+      "repeated_save_delay": 1,
+      "editor_key": 1,
+      "repeated_save_key": 1,
+      "editor_type": 1,
+      "repeated_typing_type": 1,
+      "fresh_invalid": 2,
+      "fresh_25px": 20,
+      "fresh_valid_clicks": 31
+    }
+  },
+  {
+    "profile": "mtpP",
+    "engine_overrides": {
+      "FC_MOE_BACKEND": "triton",
+      "FC_PREFILL": "cutlass",
+      "FC_MTP": "5",
+      "FC_DRAFT_TEMP": "0.75",
+      "FC_NV": "1",
+      "FC_PROPOSAL": "64",
+      "FC_CLUSTER": "2",
+      "FC_MIX8": "2",
+      "FC_LINEAR": "w8",
+      "FC_NARROW_WARM": "1",
+      "FC_HEAD": "s4r",
+      "FC_HEAD_MODE": "1",
+      "FC_HEAD_ROWS": "1024",
+      "FC_HEAD_TOPK": "fi",
+      "FC_DRAFT_W8": "1",
+      "FC_SCALE": "fit",
+      "FC_NUMA": "1",
+      "FC_STAGE_META": "1",
+      "FC_PROMPT_LINEAR": "int8",
+      "FC_FUSED_ROUTE": "0",
+      "FC_CONTEXT": "1",
+      "FC_BULK": "1",
+      "FC_QSA": "2"
+    },
+    "ready_s": 98.0,
+    "heartbeat_ms": {
+      "down_ms": 1,
+      "up_ms": 2
+    },
+    "service_class": 5,
+    "decode_tps": {
+      "all": 677.81,
+      "non_aim": 626.9,
+      "aim": 987.04,
+      "replay": 661.26,
+      "clicks": 648.56,
+      "keys": 635.52,
+      "fresh": 580.81
+    },
+    "fresh_request": {
+      "cached": {
+        "n": 36,
+        "median": 1088.0,
+        "mean": 1088.0,
+        "p95": 1088.0
+      },
+      "uncached_tokens": {
+        "n": 36,
+        "median": 1526.0,
+        "mean": 1525.889,
+        "p95": 1528.0
+      },
+      "server_first_ms": {
+        "n": 36,
+        "median": 121.391,
+        "mean": 124.961,
+        "p95": 144.729
+      },
+      "prompt_to_first_ms": {
+        "n": 36,
+        "median": 89.771,
+        "mean": 90.585,
+        "p95": 94.757
+      }
+    },
+    "turns": 221,
+    "tokens_after_first": 7990,
+    "ms_after_first": 11787.889,
+    "action_ms": {
+      "n": 188,
+      "median": 203.808,
+      "mean": 227.807,
+      "p95": 418.066
+    },
+    "server_ms": {
+      "n": 132,
+      "median": 154.621,
+      "mean": 173.862,
+      "p95": 271.956
+    },
+    "network_and_queue_ms": {
+      "n": 132,
+      "median": 42.245,
+      "mean": 63.089,
+      "p95": 201.5
+    },
+    "counts": {
+      "aim_hits": 60,
+      "aim_planned": 60,
+      "aim_sessions": 2,
+      "aim_completed": 2,
+      "replay_invalid": 0,
+      "replay_25px": 22,
+      "replay_valid_clicks": 33,
+      "workspaces": 8,
+      "completed": 8,
+      "clean": 4,
+      "repeats": 8,
+      "misses": 0,
+      "editors": 3,
+      "editor_delay": 1,
+      "saved_delay": 1,
+      "repeated_typing_delay": 0,
+      "repeated_save_delay": 0,
+      "editor_key": 1,
+      "repeated_save_key": 1,
+      "editor_type": 1,
+      "repeated_typing_type": 1,
+      "fresh_invalid": 0,
+      "fresh_25px": 25,
+      "fresh_valid_clicks": 35
+    }
+  },
+  {
+    "profile": "mtpQ",
+    "engine_overrides": {
+      "FC_MOE_BACKEND": "triton",
+      "FC_PREFILL": "cutlass",
+      "FC_MTP": "4",
+      "FC_DRAFT_TEMP": "0.75",
+      "FC_NV": "1",
+      "FC_PROPOSAL": "64",
+      "FC_CLUSTER": "2",
+      "FC_MIX8": "2",
+      "FC_LINEAR": "w8",
+      "FC_NARROW_WARM": "1",
+      "FC_HEAD": "s4r",
+      "FC_HEAD_MODE": "1",
+      "FC_HEAD_ROWS": "1024",
+      "FC_HEAD_TOPK": "fi",
+      "FC_DRAFT_W8": "1",
+      "FC_SCALE": "fit",
+      "FC_NUMA": "1",
+      "FC_STAGE_META": "1",
+      "FC_PROMPT_LINEAR": "int8",
+      "FC_FUSED_ROUTE": "0",
+      "FC_CONTEXT": "1",
+      "FC_BULK": "1",
+      "FC_QSA": "2"
+    },
+    "ready_s": 78.0,
+    "heartbeat_ms": {
+      "down_ms": 1,
+      "up_ms": 2
+    },
+    "service_class": 5,
+    "decode_tps": {
+      "all": 591.22,
+      "non_aim": 552.17,
+      "aim": 836.17,
+      "replay": 581.1,
+      "clicks": 576.38,
+      "keys": 505.05,
+      "fresh": 564.53
+    },
+    "fresh_request": {
+      "cached": {
+        "n": 36,
+        "median": 1088.0,
+        "mean": 1088.0,
+        "p95": 1088.0
+      },
+      "uncached_tokens": {
+        "n": 36,
+        "median": 1526.0,
+        "mean": 1525.889,
+        "p95": 1528.0
+      },
+      "server_first_ms": {
+        "n": 36,
+        "median": 120.249,
+        "mean": 123.252,
+        "p95": 142.018
+      },
+      "prompt_to_first_ms": {
+        "n": 36,
+        "median": 88.669,
+        "mean": 89.068,
+        "p95": 92.101
+      }
+    },
+    "turns": 219,
+    "tokens_after_first": 7446,
+    "ms_after_first": 12594.32,
+    "action_ms": {
+      "n": 187,
+      "median": 188.628,
+      "mean": 207.205,
+      "p95": 324.002
+    },
+    "server_ms": {
+      "n": 132,
+      "median": 160.012,
+      "mean": 174.896,
+      "p95": 295.14
+    },
+    "network_and_queue_ms": {
+      "n": 132,
+      "median": 30.325,
+      "mean": 38.224,
+      "p95": 68.865
+    },
+    "counts": {
+      "aim_hits": 60,
+      "aim_planned": 60,
+      "aim_sessions": 2,
+      "aim_completed": 2,
+      "replay_invalid": 0,
+      "replay_25px": 20,
+      "replay_valid_clicks": 30,
+      "workspaces": 8,
+      "completed": 7,
+      "clean": 5,
+      "repeats": 3,
+      "misses": 0,
+      "editors": 3,
+      "editor_delay": 1,
+      "saved_delay": 1,
+      "repeated_typing_delay": 0,
+      "repeated_save_delay": 1,
+      "editor_key": 1,
+      "repeated_save_key": 1,
+      "editor_type": 1,
+      "repeated_typing_type": 0,
+      "fresh_invalid": 0,
+      "fresh_25px": 25,
+      "fresh_valid_clicks": 34
+    }
+  },
+  {
+    "profile": "mtpRa",
+    "engine_overrides": {
+      "FC_MOE_BACKEND": "triton",
+      "FC_PREFILL": "cutlass",
+      "FC_MTP": "5",
+      "FC_DRAFT_TEMP": "0.75",
+      "FC_NV": "1",
+      "FC_PROPOSAL": "64",
+      "FC_CLUSTER": "2",
+      "FC_MIX8": "2",
+      "FC_LINEAR": "w8",
+      "FC_NARROW_WARM": "1",
+      "FC_HEAD": "s4r",
+      "FC_HEAD_MODE": "1",
+      "FC_HEAD_ROWS": "1024",
+      "FC_HEAD_TOPK": "fi",
+      "FC_DRAFT_W8": "1",
+      "FC_SCALE": "fit",
+      "FC_NUMA": "1",
+      "FC_STAGE_META": "1",
+      "FC_PROMPT_LINEAR": "int8",
+      "FC_FUSED_ROUTE": "0",
+      "FC_CONTEXT": "1",
+      "FC_BULK": "1",
+      "FC_QSA": "1",
+      "FC_WARP": "1"
+    },
+    "ready_s": 66.0,
+    "heartbeat_ms": {
+      "down_ms": 1,
+      "up_ms": 2
+    },
+    "service_class": 5,
+    "decode_tps": {
+      "all": 666.89,
+      "non_aim": 618.11,
+      "aim": 950.84,
+      "replay": 692.38,
+      "clicks": 596.47,
+      "keys": 641.65,
+      "fresh": 581.99
+    },
+    "fresh_request": {
+      "cached": {
+        "n": 36,
+        "median": 1088.0,
+        "mean": 1088.0,
+        "p95": 1088.0
+      },
+      "uncached_tokens": {
+        "n": 36,
+        "median": 1526.0,
+        "mean": 1525.889,
+        "p95": 1528.0
+      },
+      "server_first_ms": {
+        "n": 36,
+        "median": 117.825,
+        "mean": 121.126,
+        "p95": 139.415
+      },
+      "prompt_to_first_ms": {
+        "n": 36,
+        "median": 87.248,
+        "mean": 87.385,
+        "p95": 91.987
+      }
+    },
+    "turns": 219,
+    "tokens_after_first": 7903,
+    "ms_after_first": 11850.562,
+    "action_ms": {
+      "n": 188,
+      "median": 198.05,
+      "mean": 253.326,
+      "p95": 649.88
+    },
+    "server_ms": {
+      "n": 132,
+      "median": 155.414,
+      "mean": 170.575,
+      "p95": 286.025
+    },
+    "network_and_queue_ms": {
+      "n": 132,
+      "median": 41.511,
+      "mean": 109.299,
+      "p95": 569.421
+    },
+    "counts": {
+      "aim_hits": 60,
+      "aim_planned": 60,
+      "aim_sessions": 2,
+      "aim_completed": 2,
+      "replay_invalid": 0,
+      "replay_25px": 22,
+      "replay_valid_clicks": 32,
+      "workspaces": 8,
+      "completed": 8,
+      "clean": 5,
+      "repeats": 6,
+      "misses": 0,
+      "editors": 3,
+      "editor_delay": 1,
+      "saved_delay": 1,
+      "repeated_typing_delay": 0,
+      "repeated_save_delay": 1,
+      "editor_key": 1,
+      "repeated_save_key": 0,
+      "editor_type": 1,
+      "repeated_typing_type": 1,
+      "fresh_invalid": 2,
+      "fresh_25px": 24,
+      "fresh_valid_clicks": 34
+    }
+  },
+  {
+    "profile": "mtpS",
+    "engine_overrides": {
+      "FC_MOE_BACKEND": "triton",
+      "FC_PREFILL": "cutlass",
+      "FC_MTP": "5",
+      "FC_DRAFT_TEMP": "0.75",
+      "FC_NV": "1",
+      "FC_PROPOSAL": "64",
+      "FC_CLUSTER": "2",
+      "FC_MIX8": "2",
+      "FC_LINEAR": "w8",
+      "FC_NARROW_WARM": "1",
+      "FC_HEAD": "s4r",
+      "FC_HEAD_MODE": "1",
+      "FC_HEAD_ROWS": "1024",
+      "FC_HEAD_TOPK": "fi",
+      "FC_DRAFT_W4": "1",
+      "FC_SCALE": "fit",
+      "FC_NUMA": "1",
+      "FC_STAGE_META": "1",
+      "FC_PROMPT_LINEAR": "int8",
+      "FC_FUSED_ROUTE": "0",
+      "FC_CONTEXT": "1",
+      "FC_BULK": "1",
+      "FC_QSA": "1",
+      "FC_WARP": "1",
+      "FC_MINIMAL_WARM": "1",
+      "FC_WARP_STATIC": "1"
+    },
+    "ready_s": 70.0,
+    "heartbeat_ms": {
+      "down_ms": 1,
+      "up_ms": 2
+    },
+    "service_class": 5,
+    "decode_tps": {
+      "all": 690.79,
+      "non_aim": 660.12,
+      "aim": 880.35,
+      "replay": 775.95,
+      "clicks": 666.58,
+      "keys": 547.14,
+      "fresh": 596.22
+    },
+    "fresh_request": {
+      "cached": {
+        "n": 36,
+        "median": 1088.0,
+        "mean": 1088.0,
+        "p95": 1088.0
+      },
+      "uncached_tokens": {
+        "n": 36,
+        "median": 1526.0,
+        "mean": 1525.889,
+        "p95": 1528.0
+      },
+      "server_first_ms": {
+        "n": 36,
+        "median": 119.901,
+        "mean": 123.47,
+        "p95": 143.608
+      },
+      "prompt_to_first_ms": {
+        "n": 36,
+        "median": 88.633,
+        "mean": 88.805,
+        "p95": 93.457
+      }
+    },
+    "turns": 222,
+    "tokens_after_first": 9838,
+    "ms_after_first": 14241.764,
+    "action_ms": {
+      "n": 189,
+      "median": 188.1,
+      "mean": 215.968,
+      "p95": 351.977
+    },
+    "server_ms": {
+      "n": 133,
+      "median": 160.308,
+      "mean": 188.383,
+      "p95": 405.14
+    },
+    "network_and_queue_ms": {
+      "n": 133,
+      "median": 30.579,
+      "mean": 35.789,
+      "p95": 90.543
+    },
+    "counts": {
+      "aim_hits": 60,
+      "aim_planned": 60,
+      "aim_sessions": 2,
+      "aim_completed": 2,
+      "replay_invalid": 0,
+      "replay_25px": 24,
+      "replay_valid_clicks": 36,
+      "workspaces": 8,
+      "completed": 8,
+      "clean": 6,
+      "repeats": 4,
+      "misses": 0,
+      "editors": 3,
+      "editor_delay": 1,
+      "saved_delay": 1,
+      "repeated_typing_delay": 0,
+      "repeated_save_delay": 0,
+      "editor_key": 1,
+      "repeated_save_key": 1,
+      "editor_type": 1,
+      "repeated_typing_type": 1,
+      "fresh_invalid": 0,
+      "fresh_25px": 24,
+      "fresh_valid_clicks": 36
+    }
+  },
+  {
+    "profile": "mtpT",
+    "engine_overrides": {
+      "FC_MOE_BACKEND": "triton",
+      "FC_PREFILL": "cutlass",
+      "FC_MTP": "5",
+      "FC_DRAFT_TEMP": "0.75",
+      "FC_NV": "1",
+      "FC_PROPOSAL": "64",
+      "FC_CLUSTER": "2",
+      "FC_MIX8": "2",
+      "FC_LINEAR": "w8",
+      "FC_NARROW_WARM": "1",
+      "FC_HEAD": "s4r",
+      "FC_HEAD_MODE": "1",
+      "FC_HEAD_ROWS": "1024",
+      "FC_HEAD_TOPK": "fi",
+      "FC_DRAFT_W8": "1",
+      "FC_SCALE": "fit",
+      "FC_NUMA": "1",
+      "FC_STAGE_META": "1",
+      "FC_PROMPT_LINEAR": "int8",
+      "FC_FUSED_ROUTE": "0",
+      "FC_CONTEXT": "1",
+      "FC_BULK": "1",
+      "FC_QSA": "1",
+      "FC_WARP": "1",
+      "FC_MINIMAL_WARM": "1",
+      "FC_WARP_STATIC": "1",
+      "FC_BF_SHARED": "1"
+    },
+    "ready_s": 67.0,
+    "heartbeat_ms": {
+      "down_ms": 1,
+      "up_ms": 2
+    },
+    "service_class": 5,
+    "decode_tps": {
+      "all": 665.45,
+      "non_aim": 609.57,
+      "aim": 985.24,
+      "replay": 683.39,
+      "clicks": 645.95,
+      "keys": 582.56,
+      "fresh": 576.75
+    },
+    "fresh_request": {
+      "cached": {
+        "n": 36,
+        "median": 1088.0,
+        "mean": 1088.0,
+        "p95": 1088.0
+      },
+      "uncached_tokens": {
+        "n": 36,
+        "median": 1526.0,
+        "mean": 1525.889,
+        "p95": 1528.0
+      },
+      "server_first_ms": {
+        "n": 36,
+        "median": 119.25,
+        "mean": 127.687,
+        "p95": 172.788
+      },
+      "prompt_to_first_ms": {
+        "n": 36,
+        "median": 87.901,
+        "mean": 90.704,
+        "p95": 109.105
+      }
+    },
+    "turns": 215,
+    "tokens_after_first": 7741,
+    "ms_after_first": 11632.671,
+    "action_ms": {
+      "n": 184,
+      "median": 176.347,
+      "mean": 201.465,
+      "p95": 321.67
+    },
+    "server_ms": {
+      "n": 132,
+      "median": 144.942,
+      "mean": 169.978,
+      "p95": 287.736
+    },
+    "network_and_queue_ms": {
+      "n": 132,
+      "median": 29.202,
+      "mean": 40.343,
+      "p95": 87.179
+    },
+    "counts": {
+      "aim_hits": 60,
+      "aim_planned": 60,
+      "aim_sessions": 2,
+      "aim_completed": 2,
+      "replay_invalid": 0,
+      "replay_25px": 23,
+      "replay_valid_clicks": 34,
+      "workspaces": 8,
+      "completed": 5,
+      "clean": 3,
+      "repeats": 4,
+      "misses": 0,
+      "editors": 3,
+      "editor_delay": 1,
+      "saved_delay": 1,
+      "repeated_typing_delay": 1,
+      "repeated_save_delay": 1,
+      "editor_key": 1,
+      "repeated_save_key": 1,
+      "editor_type": 1,
+      "repeated_typing_type": 1,
+      "fresh_invalid": 0,
+      "fresh_25px": 26,
+      "fresh_valid_clicks": 36
+    }
+  },
+  {
+    "profile": "mtpU",
+    "engine_overrides": {
+      "FC_MOE_BACKEND": "triton",
+      "FC_PREFILL": "cutlass",
+      "FC_MTP": "5",
+      "FC_DRAFT_TEMP": "0.75",
+      "FC_NV": "1",
+      "FC_PROPOSAL": "64",
+      "FC_CLUSTER": "2",
+      "FC_MIX8": "2",
+      "FC_LINEAR": "w8",
+      "FC_NARROW_WARM": "1",
+      "FC_HEAD": "s4r",
+      "FC_HEAD_MODE": "1",
+      "FC_HEAD_ROWS": "1024",
+      "FC_HEAD_TOPK": "fi",
+      "FC_DRAFT_W8": "1",
+      "FC_SCALE": "fit",
+      "FC_NUMA": "1",
+      "FC_STAGE_META": "1",
+      "FC_PROMPT_LINEAR": "int8",
+      "FC_FUSED_ROUTE": "0",
+      "FC_CONTEXT": "1",
+      "FC_BULK": "1",
+      "FC_QSA": "1",
+      "FC_WARP": "1",
+      "FC_MINIMAL_WARM": "1",
+      "FC_WARP_STATIC": "1",
+      "FC_BLOCK": "1"
+    },
+    "ready_s": 80.0,
+    "heartbeat_ms": {
+      "down_ms": 1,
+      "up_ms": 2
+    },
+    "service_class": 6,
+    "decode_tps": {
+      "all": 681.1,
+      "non_aim": 636.73,
+      "aim": 938.17,
+      "replay": 709.94,
+      "clicks": 639.02,
+      "keys": 631.49,
+      "fresh": 601.0
+    },
+    "fresh_request": {
+      "cached": {
+        "n": 36,
+        "median": 1088.0,
+        "mean": 1088.0,
+        "p95": 1088.0
+      },
+      "uncached_tokens": {
+        "n": 36,
+        "median": 1526.0,
+        "mean": 1525.889,
+        "p95": 1528.0
+      },
+      "server_first_ms": {
+        "n": 36,
+        "median": 119.816,
+        "mean": 122.42,
+        "p95": 142.227
+      },
+      "prompt_to_first_ms": {
+        "n": 36,
+        "median": 87.072,
+        "mean": 87.79,
+        "p95": 92.321
+      }
+    },
+    "turns": 219,
+    "tokens_after_first": 7883,
+    "ms_after_first": 11574.005,
+    "action_ms": {
+      "n": 188,
+      "median": 179.49,
+      "mean": 200.644,
+      "p95": 310.546
+    },
+    "server_ms": {
+      "n": 132,
+      "median": 146.462,
+      "mean": 165.316,
+      "p95": 257.684
+    },
+    "network_and_queue_ms": {
+      "n": 132,
+      "median": 28.254,
+      "mean": 39.14,
+      "p95": 87.501
+    },
+    "counts": {
+      "aim_hits": 60,
+      "aim_planned": 60,
+      "aim_sessions": 2,
+      "aim_completed": 2,
+      "replay_invalid": 0,
+      "replay_25px": 23,
+      "replay_valid_clicks": 35,
+      "workspaces": 8,
+      "completed": 8,
+      "clean": 5,
+      "repeats": 4,
+      "misses": 0,
+      "editors": 3,
+      "editor_delay": 1,
+      "saved_delay": 1,
+      "repeated_typing_delay": 0,
+      "repeated_save_delay": 0,
+      "editor_key": 1,
+      "repeated_save_key": 1,
+      "editor_type": 1,
+      "repeated_typing_type": 1,
+      "fresh_invalid": 0,
+      "fresh_25px": 25,
+      "fresh_valid_clicks": 36
+    }
+  },
+  {
+    "profile": "mtpV",
+    "engine_overrides": {
+      "FC_MOE_BACKEND": "triton",
+      "FC_PREFILL": "cutlass",
+      "FC_MTP": "5",
+      "FC_DRAFT_TEMP": "0.75",
+      "FC_NV": "1",
+      "FC_PROPOSAL": "128",
+      "FC_PROPOSAL_LEVELS": "4",
+      "FC_PROPOSAL_EN": "256",
+      "FC_PROPOSAL_ZH": "256",
+      "FC_CLUSTER": "2",
+      "FC_MIX8": "2",
+      "FC_LINEAR": "w8",
+      "FC_NARROW_WARM": "1",
+      "FC_HEAD": "s4r",
+      "FC_HEAD_MODE": "1",
+      "FC_HEAD_ROWS": "1024",
+      "FC_HEAD_TOPK": "fi",
+      "FC_DRAFT_W8": "1",
+      "FC_SCALE": "fit",
+      "FC_NUMA": "1",
+      "FC_STAGE_META": "1",
+      "FC_PROMPT_LINEAR": "int8",
+      "FC_FUSED_ROUTE": "0",
+      "FC_CONTEXT": "1",
+      "FC_BULK": "1",
+      "FC_QSA": "1",
+      "FC_WARP": "1",
+      "FC_MINIMAL_WARM": "1",
+      "FC_WARP_STATIC": "1",
+      "FC_BLOCK": "1"
+    },
+    "ready_s": 67.0,
+    "heartbeat_ms": {
+      "down_ms": 1,
+      "up_ms": 2
+    },
+    "service_class": 6,
+    "decode_tps": {
+      "all": 650.6,
+      "non_aim": 607.92,
+      "aim": 927.67,
+      "replay": 600.88,
+      "clicks": 677.74,
+      "keys": 633.5,
+      "fresh": 526.28
+    },
+    "fresh_request": {
+      "cached": {
+        "n": 36,
+        "median": 1088.0,
+        "mean": 1088.0,
+        "p95": 1088.0
+      },
+      "uncached_tokens": {
+        "n": 36,
+        "median": 1526.0,
+        "mean": 1525.889,
+        "p95": 1528.0
+      },
+      "server_first_ms": {
+        "n": 36,
+        "median": 119.96,
+        "mean": 121.571,
+        "p95": 139.749
+      },
+      "prompt_to_first_ms": {
+        "n": 36,
+        "median": 86.446,
+        "mean": 87.45,
+        "p95": 93.922
+      }
+    },
+    "turns": 218,
+    "tokens_after_first": 8576,
+    "ms_after_first": 13181.762,
+    "action_ms": {
+      "n": 187,
+      "median": 180.3,
+      "mean": 201.503,
+      "p95": 314.8
+    },
+    "server_ms": {
+      "n": 132,
+      "median": 150.918,
+      "mean": 175.607,
+      "p95": 285.339
+    },
+    "network_and_queue_ms": {
+      "n": 132,
+      "median": 25.295,
+      "mean": 28.51,
+      "p95": 62.226
+    },
+    "counts": {
+      "aim_hits": 60,
+      "aim_planned": 60,
+      "aim_sessions": 2,
+      "aim_completed": 2,
+      "replay_invalid": 0,
+      "replay_25px": 24,
+      "replay_valid_clicks": 34,
+      "workspaces": 8,
+      "completed": 7,
+      "clean": 5,
+      "repeats": 4,
+      "misses": 0,
+      "editors": 3,
+      "editor_delay": 1,
+      "saved_delay": 1,
+      "repeated_typing_delay": 0,
+      "repeated_save_delay": 0,
+      "editor_key": 1,
+      "repeated_save_key": 1,
+      "editor_type": 1,
+      "repeated_typing_type": 1,
+      "fresh_invalid": 2,
+      "fresh_25px": 20,
+      "fresh_valid_clicks": 34
+    }
+  },
+  {
+    "profile": "mtpW",
+    "engine_overrides": {
+      "FC_MOE_BACKEND": "triton",
+      "FC_PREFILL": "cutlass",
+      "FC_MTP": "6",
+      "FC_DRAFT_TEMP": "0.75",
+      "FC_NV": "1",
+      "FC_PROPOSAL": "64",
+      "FC_CLUSTER": "2",
+      "FC_MIX8": "2",
+      "FC_LINEAR": "w8",
+      "FC_NARROW_WARM": "1",
+      "FC_HEAD": "s4r",
+      "FC_HEAD_MODE": "1",
+      "FC_HEAD_ROWS": "1024",
+      "FC_HEAD_TOPK": "fi",
+      "FC_DRAFT_W4": "1",
+      "FC_SCALE": "fit",
+      "FC_NUMA": "1",
+      "FC_STAGE_META": "1",
+      "FC_PROMPT_LINEAR": "int8",
+      "FC_FUSED_ROUTE": "0",
+      "FC_CONTEXT": "1",
+      "FC_BULK": "1",
+      "FC_QSA": "1",
+      "FC_WARP": "1",
+      "FC_MINIMAL_WARM": "1",
+      "FC_WARP_STATIC": "1",
+      "FC_BLOCK": "1"
+    },
+    "ready_s": 98.0,
+    "heartbeat_ms": {
+      "down_ms": 1,
+      "up_ms": 2
+    },
+    "service_class": 6,
+    "decode_tps": {
+      "all": 658.98,
+      "non_aim": 610.78,
+      "aim": 1031.65,
+      "replay": 716.14,
+      "clicks": 585.46,
+      "keys": 504.36,
+      "fresh": 527.9
+    },
+    "fresh_request": {
+      "cached": {
+        "n": 36,
+        "median": 1152.0,
+        "mean": 1152.0,
+        "p95": 1152.0
+      },
+      "uncached_tokens": {
+        "n": 36,
+        "median": 1462.0,
+        "mean": 1461.889,
+        "p95": 1464.0
+      },
+      "server_first_ms": {
+        "n": 36,
+        "median": 118.797,
+        "mean": 122.704,
+        "p95": 142.78
+      },
+      "prompt_to_first_ms": {
+        "n": 36,
+        "median": 87.13,
+        "mean": 88.365,
+        "p95": 100.244
+      }
+    },
+    "turns": 220,
+    "tokens_after_first": 8712,
+    "ms_after_first": 13220.516,
+    "action_ms": {
+      "n": 189,
+      "median": 185.782,
+      "mean": 205.719,
+      "p95": 331.349
+    },
+    "server_ms": {
+      "n": 132,
+      "median": 160.936,
+      "mean": 184.971,
+      "p95": 300.255
+    },
+    "network_and_queue_ms": {
+      "n": 132,
+      "median": 29.205,
+      "mean": 29.559,
+      "p95": 49.54
+    },
+    "counts": {
+      "aim_hits": 60,
+      "aim_planned": 60,
+      "aim_sessions": 2,
+      "aim_completed": 2,
+      "replay_invalid": 0,
+      "replay_25px": 22,
+      "replay_valid_clicks": 36,
+      "workspaces": 8,
+      "completed": 8,
+      "clean": 6,
+      "repeats": 3,
+      "misses": 0,
+      "editors": 3,
+      "editor_delay": 1,
+      "saved_delay": 1,
+      "repeated_typing_delay": 0,
+      "repeated_save_delay": 0,
+      "editor_key": 1,
+      "repeated_save_key": 1,
+      "editor_type": 1,
+      "repeated_typing_type": 1,
+      "fresh_invalid": 1,
+      "fresh_25px": 23,
+      "fresh_valid_clicks": 31
+    }
+  },
+  {
+    "profile": "mtpX",
+    "engine_overrides": {
+      "FC_MOE_BACKEND": "triton",
+      "FC_PREFILL": "cutlass",
+      "FC_MTP": "5",
+      "FC_DRAFT_TEMP": "0.75",
+      "FC_NV": "1",
+      "FC_PROPOSAL": "64",
+      "FC_CLUSTER": "2",
+      "FC_MIX8": "2",
+      "FC_LINEAR": "w8",
+      "FC_NARROW_WARM": "1",
+      "FC_HEAD": "s4r",
+      "FC_HEAD_MODE": "1",
+      "FC_HEAD_ROWS": "1024",
+      "FC_HEAD_TOPK": "fi",
+      "FC_DRAFT_W4": "1",
+      "FC_SCALE": "fit",
+      "FC_NUMA": "1",
+      "FC_STAGE_META": "1",
+      "FC_PROMPT_LINEAR": "int8",
+      "FC_FUSED_ROUTE": "0",
+      "FC_CONTEXT": "1",
+      "FC_BULK": "1",
+      "FC_QSA": "1",
+      "FC_WARP": "1",
+      "FC_MINIMAL_WARM": "1",
+      "FC_WARP_STATIC": "1",
+      "FC_BLOCK": "1",
+      "FC_DIRECT_LOAD": "1",
+      "FC_LOAD_CHECK": "40"
+    },
+    "ready_s": 89.0,
+    "heartbeat_ms": {
+      "down_ms": 1,
+      "up_ms": 2
+    },
+    "service_class": 6,
+    "decode_tps": {
+      "all": 683.11,
+      "non_aim": 637.42,
+      "aim": 931.98,
+      "replay": 722.05,
+      "clicks": 651.53,
+      "keys": 608.52,
+      "fresh": 592.53
+    },
+    "fresh_request": {
+      "cached": {
+        "n": 36,
+        "median": 1088.0,
+        "mean": 1088.0,
+        "p95": 1088.0
+      },
+      "uncached_tokens": {
+        "n": 36,
+        "median": 1526.0,
+        "mean": 1525.889,
+        "p95": 1528.0
+      },
+      "server_first_ms": {
+        "n": 36,
+        "median": 119.491,
+        "mean": 122.729,
+        "p95": 139.331
+      },
+      "prompt_to_first_ms": {
+        "n": 36,
+        "median": 87.435,
+        "mean": 88.13,
+        "p95": 91.849
+      }
+    },
+    "turns": 224,
+    "tokens_after_first": 8067,
+    "ms_after_first": 11809.285,
+    "action_ms": {
+      "n": 192,
+      "median": 184.683,
+      "mean": 211.506,
+      "p95": 283.883
+    },
+    "server_ms": {
+      "n": 132,
+      "median": 147.063,
+      "mean": 163.676,
+      "p95": 227.388
+    },
+    "network_and_queue_ms": {
+      "n": 132,
+      "median": 31.415,
+      "mean": 35.862,
+      "p95": 72.608
+    },
+    "counts": {
+      "aim_hits": 60,
+      "aim_planned": 60,
+      "aim_sessions": 2,
+      "aim_completed": 2,
+      "replay_invalid": 0,
+      "replay_25px": 23,
+      "replay_valid_clicks": 34,
+      "workspaces": 8,
+      "completed": 7,
+      "clean": 5,
+      "repeats": 1,
+      "misses": 1,
+      "editors": 3,
+      "editor_delay": 1,
+      "saved_delay": 1,
+      "repeated_typing_delay": 0,
+      "repeated_save_delay": 1,
+      "editor_key": 1,
+      "repeated_save_key": 1,
+      "editor_type": 1,
+      "repeated_typing_type": 1,
+      "fresh_invalid": 0,
+      "fresh_25px": 25,
+      "fresh_valid_clicks": 34
+    }
+  },
+  {
+    "profile": "mtpY",
+    "engine_overrides": {
+      "FC_MOE_BACKEND": "triton",
+      "FC_PREFILL": "cutlass",
+      "FC_MTP": "5",
+      "FC_DRAFT_TEMP": "0.75",
+      "FC_NV": "1",
+      "FC_PROPOSAL": "32",
+      "FC_PROPOSAL_EN": "1024",
+      "FC_PROPOSAL_ZH": "1024",
+      "FC_CLUSTER": "2",
+      "FC_MIX8": "2",
+      "FC_LINEAR": "w8",
+      "FC_NARROW_WARM": "1",
+      "FC_HEAD": "s4r",
+      "FC_HEAD_MODE": "1",
+      "FC_HEAD_ROWS": "1024",
+      "FC_HEAD_TOPK": "fi",
+      "FC_DRAFT_W8": "1",
+      "FC_SCALE": "fit",
+      "FC_NUMA": "1",
+      "FC_STAGE_META": "1",
+      "FC_PROMPT_LINEAR": "int8",
+      "FC_FUSED_ROUTE": "0",
+      "FC_CONTEXT": "1",
+      "FC_BULK": "1",
+      "FC_QSA": "1",
+      "FC_WARP": "1",
+      "FC_MINIMAL_WARM": "1",
+      "FC_WARP_STATIC": "1",
+      "FC_BLOCK": "1",
+      "FC_DIRECT_LOAD": "1"
+    },
+    "ready_s": 83.0,
+    "heartbeat_ms": {
+      "down_ms": 1,
+      "up_ms": 2
+    },
+    "service_class": 6,
+    "decode_tps": {
+      "all": 692.73,
+      "non_aim": 654.17,
+      "aim": 918.63,
+      "replay": 678.64,
+      "clicks": 667.06,
+      "keys": 687.6,
+      "fresh": 591.73
+    },
+    "fresh_request": {
+      "cached": {
+        "n": 36,
+        "median": 1088.0,
+        "mean": 1088.0,
+        "p95": 1088.0
+      },
+      "uncached_tokens": {
+        "n": 36,
+        "median": 1526.0,
+        "mean": 1525.889,
+        "p95": 1528.0
+      },
+      "server_first_ms": {
+        "n": 36,
+        "median": 126.663,
+        "mean": 128.277,
+        "p95": 147.162
+      },
+      "prompt_to_first_ms": {
+        "n": 36,
+        "median": 91.938,
+        "mean": 93.403,
+        "p95": 109.942
+      }
+    },
+    "turns": 220,
+    "tokens_after_first": 8648,
+    "ms_after_first": 12483.981,
+    "action_ms": {
+      "n": 188,
+      "median": 183.945,
+      "mean": 200.282,
+      "p95": 316.094
+    },
+    "server_ms": {
+      "n": 132,
+      "median": 148.671,
+      "mean": 171.651,
+      "p95": 282.168
+    },
+    "network_and_queue_ms": {
+      "n": 132,
+      "median": 27.614,
+      "mean": 29.216,
+      "p95": 54.404
+    },
+    "counts": {
+      "aim_hits": 60,
+      "aim_planned": 60,
+      "aim_sessions": 2,
+      "aim_completed": 2,
+      "replay_invalid": 0,
+      "replay_25px": 21,
+      "replay_valid_clicks": 31,
+      "workspaces": 8,
+      "completed": 8,
+      "clean": 7,
+      "repeats": 2,
+      "misses": 0,
+      "editors": 3,
+      "editor_delay": 1,
+      "saved_delay": 1,
+      "repeated_typing_delay": 0,
+      "repeated_save_delay": 1,
+      "editor_key": 1,
+      "repeated_save_key": 1,
+      "editor_type": 1,
+      "repeated_typing_type": 1,
+      "fresh_invalid": 1,
+      "fresh_25px": 24,
+      "fresh_valid_clicks": 33
+    }
+  },
+  {
+    "profile": "dfE",
+    "engine_overrides": {
+      "FC_MOE_BACKEND": "triton",
+      "FC_PREFILL": "cutlass",
+      "FC_MTP": "7",
+      "FC_DRAFT_TEMP": "0.85",
+      "FC_NV": "1",
+      "FC_CLUSTER": "2",
+      "FC_MIX8": "2",
+      "FC_LINEAR": "w8",
+      "FC_NARROW_WARM": "1",
+      "FC_STEPS": "1",
+      "FC_HEAD": "s4r",
+      "FC_HEAD_MODE": "1",
+      "FC_HEAD_ROWS": "1024",
+      "FC_HEAD_TOPK": "fi",
+      "FC_DFLASH": "1",
+      "FC_SCALE": "fit",
+      "FC_NUMA": "1",
+      "FC_STAGE_META": "1",
+      "FC_PROMPT_LINEAR": "int8",
+      "FC_FUSED_ROUTE": "0",
+      "FC_CONTEXT": "1",
+      "FC_BULK": "1",
+      "FC_QSA": "1",
+      "FC_WARP": "1",
+      "FC_WARP_STATIC": "1",
+      "FC_BLOCK": "1",
+      "FC_DIRECT_LOAD": "1"
+    },
+    "ready_s": 81.0,
+    "heartbeat_ms": {
+      "down_ms": 1,
+      "up_ms": 8
+    },
+    "service_class": 6,
+    "decode_tps": {
+      "all": 558.05,
+      "non_aim": 517.17,
+      "aim": 897.47,
+      "replay": 604.28,
+      "clicks": 469.56,
+      "keys": 424.84,
+      "fresh": 504.56
+    },
+    "fresh_request": {
+      "cached": {
+        "n": 36,
+        "median": 1152.0,
+        "mean": 1152.0,
+        "p95": 1152.0
+      },
+      "uncached_tokens": {
+        "n": 36,
+        "median": 1462.0,
+        "mean": 1461.889,
+        "p95": 1464.0
+      },
+      "server_first_ms": {
+        "n": 36,
+        "median": 117.967,
+        "mean": 121.489,
+        "p95": 140.616
+      },
+      "prompt_to_first_ms": {
+        "n": 36,
+        "median": 86.26,
+        "mean": 86.929,
+        "p95": 91.281
+      }
+    },
+    "turns": 219,
+    "tokens_after_first": 9140,
+    "ms_after_first": 16378.565,
+    "action_ms": {
+      "n": 188,
+      "median": 201.0,
+      "mean": 234.441,
+      "p95": 429.296
+    },
+    "server_ms": {
+      "n": 132,
+      "median": 171.463,
+      "mean": 203.049,
+      "p95": 401.754
+    },
+    "network_and_queue_ms": {
+      "n": 132,
+      "median": 32.988,
+      "mean": 43.479,
+      "p95": 64.754
+    },
+    "counts": {
+      "aim_hits": 60,
+      "aim_planned": 60,
+      "aim_sessions": 2,
+      "aim_completed": 2,
+      "replay_invalid": 2,
+      "replay_25px": 22,
+      "replay_valid_clicks": 34,
+      "workspaces": 8,
+      "completed": 8,
+      "clean": 7,
+      "repeats": 3,
+      "misses": 0,
+      "editors": 3,
+      "editor_delay": 1,
+      "saved_delay": 1,
+      "repeated_typing_delay": 0,
+      "repeated_save_delay": 1,
+      "editor_key": 1,
+      "repeated_save_key": 1,
+      "editor_type": 1,
+      "repeated_typing_type": 1,
+      "fresh_invalid": 0,
+      "fresh_25px": 23,
+      "fresh_valid_clicks": 34
+    }
+  },
+  {
+    "profile": "mtpAA",
+    "engine_overrides": {
+      "FC_MOE_BACKEND": "triton",
+      "FC_PREFILL": "cutlass",
+      "FC_MTP": "5",
+      "FC_DRAFT_TEMP": "0.75",
+      "FC_NV": "1",
+      "FC_PROPOSAL": "32",
+      "FC_PROPOSAL_EN": "1024",
+      "FC_PROPOSAL_ZH": "1024",
+      "FC_CLUSTER": "2",
+      "FC_MIX8": "2",
+      "FC_LINEAR": "w6",
+      "FC_NARROW_WARM": "1",
+      "FC_STEPS": "1",
+      "FC_HEAD": "s4r",
+      "FC_HEAD_MODE": "1",
+      "FC_HEAD_ROWS": "1024",
+      "FC_HEAD_TOPK": "fi",
+      "FC_DRAFT_W4": "1",
+      "FC_SCALE": "fit",
+      "FC_NUMA": "1",
+      "FC_STAGE_META": "1",
+      "FC_PROMPT_LINEAR": "int8",
+      "FC_FUSED_ROUTE": "0",
+      "FC_CONTEXT": "1",
+      "FC_BULK": "1",
+      "FC_QSA": "1",
+      "FC_WARP": "1",
+      "FC_MINIMAL_WARM": "1",
+      "FC_WARP_STATIC": "1",
+      "FC_BLOCK": "1",
+      "FC_DIRECT_LOAD": "1"
+    },
+    "ready_s": 80.0,
+    "heartbeat_ms": {
+      "down_ms": 1.0,
+      "up_ms": 8,
+      "after_write_us": 75,
+      "window_ms": 8
+    },
+    "service_class": 6,
+    "decode_tps": {
+      "all": 658.09,
+      "non_aim": 627.7,
+      "aim": 876.44,
+      "replay": 666.53,
+      "clicks": 664.16,
+      "keys": 572.38,
+      "fresh": 615.98
+    },
+    "fresh_request": {
+      "cached": {
+        "n": 36,
+        "median": 1088.0,
+        "mean": 1088.0,
+        "p95": 1088.0
+      },
+      "uncached_tokens": {
+        "n": 36,
+        "median": 1526.0,
+        "mean": 1525.889,
+        "p95": 1528.0
+      },
+      "server_first_ms": {
+        "n": 36,
+        "median": 120.867,
+        "mean": 121.856,
+        "p95": 140.962
+      },
+      "prompt_to_first_ms": {
+        "n": 36,
+        "median": 86.738,
+        "mean": 87.673,
+        "p95": 93.347
+      }
+    },
+    "turns": 220,
+    "tokens_after_first": 6600,
+    "ms_after_first": 10029.031,
+    "action_ms": {
+      "n": 188,
+      "median": 160.988,
+      "mean": 176.325,
+      "p95": 266.239
+    },
+    "server_ms": {
+      "n": 132,
+      "median": 146.974,
+      "mean": 160.617,
+      "p95": 251.711
+    },
+    "network_and_queue_ms": {
+      "n": 132,
+      "median": 17.2,
+      "mean": 20.323,
+      "p95": 32.893
+    },
+    "counts": {
+      "aim_hits": 60,
+      "aim_planned": 60,
+      "aim_sessions": 2,
+      "aim_completed": 2,
+      "replay_invalid": 0,
+      "replay_25px": 23,
+      "replay_valid_clicks": 34,
+      "workspaces": 8,
+      "completed": 7,
+      "clean": 7,
+      "repeats": 2,
+      "misses": 0,
+      "editors": 3,
+      "editor_delay": 1,
+      "saved_delay": 1,
+      "repeated_typing_delay": 0,
+      "repeated_save_delay": 0,
+      "editor_key": 1,
+      "repeated_save_key": 1,
+      "editor_type": 1,
+      "repeated_typing_type": 1,
+      "fresh_invalid": 1,
+      "fresh_25px": 25,
+      "fresh_valid_clicks": 35
+    }
+  },
+  {
+    "profile": "mtpAB",
+    "engine_overrides": {
+      "FC_MOE_BACKEND": "triton",
+      "FC_PREFILL": "cutlass",
+      "FC_MTP": "5",
+      "FC_DRAFT_TEMP": "0.75",
+      "FC_NV": "1",
+      "FC_PROPOSAL": "64",
+      "FC_CLUSTER": "2",
+      "FC_MIX8": "2",
+      "FC_LINEAR": "w8",
+      "FC_NARROW_WARM": "1",
+      "FC_STEPS": "1",
+      "FC_HEAD": "s4r",
+      "FC_HEAD_MODE": "1",
+      "FC_HEAD_ROWS": "1024",
+      "FC_HEAD_TOPK": "fi",
+      "FC_DRAFT_W8": "1",
+      "FC_SCALE": "fit",
+      "FC_NUMA": "1",
+      "FC_STAGE_META": "1",
+      "FC_PROMPT_LINEAR": "int8",
+      "FC_FUSED_ROUTE": "0",
+      "FC_CONTEXT": "1",
+      "FC_BULK": "1",
+      "FC_QSA": "1",
+      "FC_WARP": "1",
+      "FC_MINIMAL_WARM": "1",
+      "FC_WARP_STATIC": "1",
+      "FC_BLOCK": "1",
+      "FC_DIRECT_LOAD": "1",
+      "FC_KV_PAGE": "1600"
+    },
+    "ready_s": 105.0,
+    "heartbeat_ms": {
+      "down_ms": 1.0,
+      "up_ms": 8,
+      "after_write_us": 75,
+      "window_ms": 8
+    },
+    "service_class": 6,
+    "decode_tps": {
+      "all": 655.85,
+      "non_aim": 620.35,
+      "aim": 871.09,
+      "replay": 607.77,
+      "clicks": 651.28,
+      "keys": 611.83,
+      "fresh": 609.88
+    },
+    "fresh_request": {
+      "cached": {
+        "n": 36,
+        "median": 1600.0,
+        "mean": 1600.0,
+        "p95": 1600.0
+      },
+      "uncached_tokens": {
+        "n": 36,
+        "median": 1014.0,
+        "mean": 1013.889,
+        "p95": 1016.0
+      },
+      "server_first_ms": {
+        "n": 36,
+        "median": 118.447,
+        "mean": 120.902,
+        "p95": 140.643
+      },
+      "prompt_to_first_ms": {
+        "n": 36,
+        "median": 86.629,
+        "mean": 86.846,
+        "p95": 97.505
+      }
+    },
+    "turns": 219,
+    "tokens_after_first": 6914,
+    "ms_after_first": 10542.062,
+    "action_ms": {
+      "n": 188,
+      "median": 162.3,
+      "mean": 177.147,
+      "p95": 262.169
+    },
+    "server_ms": {
+      "n": 132,
+      "median": 147.01,
+      "mean": 163.041,
+      "p95": 254.05
+    },
+    "network_and_queue_ms": {
+      "n": 132,
+      "median": 17.592,
+      "mean": 21.266,
+      "p95": 47.644
+    },
+    "counts": {
+      "aim_hits": 60,
+      "aim_planned": 60,
+      "aim_sessions": 2,
+      "aim_completed": 2,
+      "replay_invalid": 2,
+      "replay_25px": 22,
+      "replay_valid_clicks": 32,
+      "workspaces": 8,
+      "completed": 7,
+      "clean": 3,
+      "repeats": 7,
+      "misses": 0,
+      "editors": 3,
+      "editor_delay": 1,
+      "saved_delay": 1,
+      "repeated_typing_delay": 1,
+      "repeated_save_delay": 1,
+      "editor_key": 1,
+      "repeated_save_key": 1,
+      "editor_type": 1,
+      "repeated_typing_type": 1,
+      "fresh_invalid": 0,
+      "fresh_25px": 25,
+      "fresh_valid_clicks": 36
+    }
+  },
+  {
+    "profile": "mtpAC",
+    "engine_overrides": {
+      "FC_MOE_BACKEND": "triton",
+      "FC_PREFILL": "cutlass",
+      "FC_MTP": "5",
+      "FC_DRAFT_TEMP": "0.75",
+      "FC_NV": "1",
+      "FC_PROPOSAL": "64",
+      "FC_CLUSTER": "2",
+      "FC_MIX8": "2",
+      "FC_LINEAR": "w8",
+      "FC_NARROW_WARM": "1",
+      "FC_STEPS": "1",
+      "FC_HEAD": "s4r",
+      "FC_HEAD_MODE": "1",
+      "FC_HEAD_ROWS": "1024",
+      "FC_HEAD_TOPK": "fi",
+      "FC_DRAFT_W8": "1",
+      "FC_SCALE": "fit",
+      "FC_NUMA": "1",
+      "FC_STAGE_META": "1",
+      "FC_PROMPT_LINEAR": "int8",
+      "FC_FUSED_ROUTE": "0",
+      "FC_CONTEXT": "1",
+      "FC_BULK": "1",
+      "FC_QSA": "1",
+      "FC_WARP": "1",
+      "FC_MINIMAL_WARM": "1",
+      "FC_WARP_STATIC": "1",
+      "FC_BLOCK": "1",
+      "FC_DIRECT_LOAD": "1",
+      "FC_KV_JUNCTION": "1"
+    },
+    "ready_s": 79.0,
+    "heartbeat_ms": {
+      "down_ms": 1.0,
+      "up_ms": 8,
+      "after_write_us": 75,
+      "window_ms": 8
+    },
+    "service_class": 6,
+    "decode_tps": {
+      "all": 671.53,
+      "non_aim": 625.28,
+      "aim": 935.26,
+      "replay": 645.74,
+      "clicks": 651.88,
+      "keys": 640.29,
+      "fresh": 553.59
+    },
+    "fresh_request": {
+      "cached": {
+        "n": 36,
+        "median": 1088.0,
+        "mean": 1088.0,
+        "p95": 1088.0
+      },
+      "uncached_tokens": {
+        "n": 36,
+        "median": 1526.0,
+        "mean": 1525.889,
+        "p95": 1528.0
+      },
+      "server_first_ms": {
+        "n": 36,
+        "median": 120.276,
+        "mean": 121.642,
+        "p95": 139.25
+      },
+      "prompt_to_first_ms": {
+        "n": 36,
+        "median": 86.918,
+        "mean": 87.497,
+        "p95": 91.689
+      }
+    },
+    "turns": 223,
+    "tokens_after_first": 9340,
+    "ms_after_first": 13908.446,
+    "action_ms": {
+      "n": 187,
+      "median": 175.486,
+      "mean": 189.739,
+      "p95": 273.124
+    },
+    "server_ms": {
+      "n": 132,
+      "median": 157.08,
+      "mean": 175.19,
+      "p95": 277.16
+    },
+    "network_and_queue_ms": {
+      "n": 132,
+      "median": 18.688,
+      "mean": 21.165,
+      "p95": 38.024
+    },
+    "counts": {
+      "aim_hits": 60,
+      "aim_planned": 60,
+      "aim_sessions": 2,
+      "aim_completed": 2,
+      "replay_invalid": 0,
+      "replay_25px": 20,
+      "replay_valid_clicks": 32,
+      "workspaces": 8,
+      "completed": 7,
+      "clean": 5,
+      "repeats": 4,
+      "misses": 0,
+      "editors": 3,
+      "editor_delay": 1,
+      "saved_delay": 0,
+      "repeated_typing_delay": 1,
+      "repeated_save_delay": 0,
+      "editor_key": 1,
+      "repeated_save_key": 0,
+      "editor_type": 1,
+      "repeated_typing_type": 1,
+      "fresh_invalid": 0,
+      "fresh_25px": 24,
+      "fresh_valid_clicks": 34
+    }
+  },
+  {
+    "profile": "mtpAD",
+    "engine_overrides": {
+      "FC_MOE_BACKEND": "triton",
+      "FC_PREFILL": "cutlass",
+      "FC_MTP": "5",
+      "FC_DRAFT_TEMP": "0.75",
+      "FC_NV": "1",
+      "FC_PROPOSAL": "64",
+      "FC_CLUSTER": "2",
+      "FC_MIX8": "2",
+      "FC_LINEAR": "w8",
+      "FC_NARROW_WARM": "1",
+      "FC_STEPS": "1",
+      "FC_HEAD": "s4r",
+      "FC_HEAD_MODE": "1",
+      "FC_HEAD_ROWS": "1024",
+      "FC_HEAD_TOPK": "fi",
+      "FC_DRAFT_W8": "1",
+      "FC_SCALE": "fit",
+      "FC_NUMA": "1",
+      "FC_STAGE_META": "1",
+      "FC_PROMPT_LINEAR": "int8",
+      "FC_FUSED_ROUTE": "0",
+      "FC_CONTEXT": "1",
+      "FC_BULK": "1",
+      "FC_QSA": "1",
+      "FC_WARP": "1",
+      "FC_MINIMAL_WARM": "1",
+      "FC_WARP_STATIC": "1",
+      "FC_BLOCK": "1",
+      "FC_DIRECT_LOAD": "1",
+      "FC_KV_PAGE": "1664"
+    },
+    "ready_s": 96.0,
+    "heartbeat_ms": {
+      "down_ms": 1.0,
+      "up_ms": 8,
+      "after_write_us": 75,
+      "window_ms": 8
+    },
+    "service_class": 6,
+    "decode_tps": {
+      "all": 654.05,
+      "non_aim": 610.92,
+      "aim": 896.4,
+      "replay": 712.17,
+      "clicks": 624.78,
+      "keys": 532.01,
+      "fresh": 601.86
+    },
+    "fresh_request": {
+      "cached": {
+        "n": 36,
+        "median": 1664.0,
+        "mean": 1664.0,
+        "p95": 1664.0
+      },
+      "uncached_tokens": {
+        "n": 36,
+        "median": 950.0,
+        "mean": 949.889,
+        "p95": 952.0
+      },
+      "server_first_ms": {
+        "n": 36,
+        "median": 116.863,
+        "mean": 122.142,
+        "p95": 143.83
+      },
+      "prompt_to_first_ms": {
+        "n": 36,
+        "median": 88.178,
+        "mean": 87.61,
+        "p95": 91.949
+      }
+    },
+    "turns": 218,
+    "tokens_after_first": 7215,
+    "ms_after_first": 11031.253,
+    "action_ms": {
+      "n": 187,
+      "median": 168.875,
+      "mean": 186.3,
+      "p95": 281.125
+    },
+    "server_ms": {
+      "n": 132,
+      "median": 157.768,
+      "mean": 164.648,
+      "p95": 236.443
+    },
+    "network_and_queue_ms": {
+      "n": 132,
+      "median": 17.293,
+      "mean": 23.182,
+      "p95": 37.991
+    },
+    "counts": {
+      "aim_hits": 60,
+      "aim_planned": 60,
+      "aim_sessions": 2,
+      "aim_completed": 2,
+      "replay_invalid": 0,
+      "replay_25px": 25,
+      "replay_valid_clicks": 35,
+      "workspaces": 8,
+      "completed": 7,
+      "clean": 4,
+      "repeats": 5,
+      "misses": 0,
+      "editors": 3,
+      "editor_delay": 1,
+      "saved_delay": 1,
+      "repeated_typing_delay": 0,
+      "repeated_save_delay": 0,
+      "editor_key": 1,
+      "repeated_save_key": 1,
+      "editor_type": 1,
+      "repeated_typing_type": 1,
+      "fresh_invalid": 0,
+      "fresh_25px": 24,
+      "fresh_valid_clicks": 36
+    }
+  },
+  {
+    "profile": "mtpAE",
+    "engine_overrides": {
+      "FC_MOE_BACKEND": "triton",
+      "FC_PREFILL": "cutlass",
+      "FC_MTP": "5",
+      "FC_DRAFT_TEMP": "0.75",
+      "FC_NV": "1",
+      "FC_PROPOSAL": "64",
+      "FC_CLUSTER": "2",
+      "FC_MIX8": "2",
+      "FC_LINEAR": "w8",
+      "FC_NARROW_WARM": "1",
+      "FC_STEPS": "1",
+      "FC_HEAD": "s4r",
+      "FC_HEAD_MODE": "1",
+      "FC_HEAD_ROWS": "1024",
+      "FC_HEAD_TOPK": "fi",
+      "FC_DRAFT_W8": "1",
+      "FC_SCALE": "fit",
+      "FC_NUMA": "1",
+      "FC_STAGE_META": "1",
+      "FC_PROMPT_LINEAR": "int8",
+      "FC_FUSED_ROUTE": "0",
+      "FC_CONTEXT": "1",
+      "FC_BULK": "1",
+      "FC_QSA": "1",
+      "FC_WARP": "1",
+      "FC_MINIMAL_WARM": "1",
+      "FC_WARP_STATIC": "1",
+      "FC_BLOCK": "1",
+      "FC_DIRECT_LOAD": "1",
+      "FC_KV_PAGE": "1600"
+    },
+    "ready_s": 80.0,
+    "heartbeat_ms": {
+      "down_ms": 1.0,
+      "up_ms": 8,
+      "after_write_us": 75,
+      "window_ms": 8
+    },
+    "service_class": 6,
+    "decode_tps": {
+      "all": 645.77,
+      "non_aim": 597.0,
+      "aim": 921.83,
+      "replay": 685.37,
+      "clicks": 611.73,
+      "keys": 551.09,
+      "fresh": 603.0
+    },
+    "fresh_request": {
+      "cached": {
+        "n": 36,
+        "median": 1600.0,
+        "mean": 1600.0,
+        "p95": 1600.0
+      },
+      "uncached_tokens": {
+        "n": 36,
+        "median": 1014.0,
+        "mean": 1013.889,
+        "p95": 1016.0
+      },
+      "server_first_ms": {
+        "n": 36,
+        "median": 118.027,
+        "mean": 120.617,
+        "p95": 140.934
+      },
+      "prompt_to_first_ms": {
+        "n": 36,
+        "median": 87.845,
+        "mean": 86.544,
+        "p95": 93.053
+      }
+    },
+    "turns": 220,
+    "tokens_after_first": 6887,
+    "ms_after_first": 10664.827,
+    "action_ms": {
+      "n": 189,
+      "median": 159.759,
+      "mean": 173.758,
+      "p95": 242.186
+    },
+    "server_ms": {
+      "n": 132,
+      "median": 145.161,
+      "mean": 159.039,
+      "p95": 220.453
+    },
+    "network_and_queue_ms": {
+      "n": 132,
+      "median": 17.134,
+      "mean": 23.637,
+      "p95": 33.8
+    },
+    "counts": {
+      "aim_hits": 60,
+      "aim_planned": 60,
+      "aim_sessions": 2,
+      "aim_completed": 2,
+      "replay_invalid": 0,
+      "replay_25px": 20,
+      "replay_valid_clicks": 33,
+      "workspaces": 8,
+      "completed": 8,
+      "clean": 7,
+      "repeats": 1,
+      "misses": 0,
+      "editors": 3,
+      "editor_delay": 1,
+      "saved_delay": 1,
+      "repeated_typing_delay": 0,
+      "repeated_save_delay": 1,
+      "editor_key": 1,
+      "repeated_save_key": 1,
+      "editor_type": 1,
+      "repeated_typing_type": 1,
+      "fresh_invalid": 0,
+      "fresh_25px": 25,
+      "fresh_valid_clicks": 36
+    }
+  }
+]

@@ -1,0 +1,480 @@
+{
+  "runs_per_arm": 5,
+  "config": {
+    "conversion": "exact_bt709",
+    "heartbeat": {
+      "after_write_us": 75,
+      "down_ms": 1.0,
+      "up_ms": 8,
+      "window_ms": 8
+    },
+    "mac_service": "6",
+    "size": "1280x736",
+    "tests": [
+      "aim",
+      "replay",
+      "clicks",
+      "keys",
+      "fresh",
+      "aim2"
+    ]
+  },
+  "swift_validation": {
+    "control": {
+      "aim": {
+        "rows": 272,
+        "invalid": 1,
+        "clicks": 270
+      },
+      "fresh": {
+        "rows": 180,
+        "invalid": 2,
+        "clicks": 176
+      },
+      "replay": {
+        "rows": 180,
+        "invalid": 2,
+        "clicks": 148
+      }
+    },
+    "production": {
+      "aim": {
+        "rows": 273,
+        "invalid": 3,
+        "clicks": 270
+      },
+      "fresh": {
+        "rows": 180,
+        "invalid": 1,
+        "clicks": 175
+      },
+      "replay": {
+        "rows": 180,
+        "invalid": 0,
+        "clicks": 163
+      }
+    }
+  },
+  "fresh": {
+    "control": {
+      "attempts": 180,
+      "repeated_references": 36,
+      "per_run_counts": [
+        {
+          "valid_clicks": 34,
+          "within_8px": 13,
+          "within_25px": 24
+        },
+        {
+          "valid_clicks": 36,
+          "within_8px": 10,
+          "within_25px": 22
+        },
+        {
+          "valid_clicks": 34,
+          "within_8px": 10,
+          "within_25px": 22
+        },
+        {
+          "valid_clicks": 36,
+          "within_8px": 13,
+          "within_25px": 26
+        },
+        {
+          "valid_clicks": 36,
+          "within_8px": 12,
+          "within_25px": 27
+        }
+      ],
+      "within_8px": 58,
+      "within_25px": 121,
+      "no_valid_click": 4,
+      "click_distance_px": {
+        "median": 14.547,
+        "mean": 42.84,
+        "p95": 201.947
+      },
+      "over_100px": 31,
+      "hit_frequency": {
+        "0": 9,
+        "1": 0,
+        "2": 1,
+        "3": 3,
+        "4": 5,
+        "5": 18
+      },
+      "action_ms": {
+        "median": 231.473,
+        "mean": 261.064,
+        "p95": 433.909
+      },
+      "first_action_packet_ms": {
+        "median": 151.167,
+        "mean": 156.493,
+        "p95": 183.371
+      },
+      "server_first_ms": {
+        "median": 125.647,
+        "mean": 129.009,
+        "p95": 146.285
+      },
+      "tokens_including_first": {
+        "median": 34.0,
+        "mean": 46.572,
+        "p95": 99.0
+      },
+      "engine_decode_ms": {
+        "median": 77.848,
+        "mean": 101.701,
+        "p95": 211.672
+      },
+      "network_and_queue_ms": {
+        "median": 21.215,
+        "mean": 30.153,
+        "p95": 91.684
+      },
+      "num_over_500ms": 6,
+      "longest_action": {
+        "action_ms": 1059.831,
+        "server_first_ms": 138.543,
+        "network_and_queue_ms": 206.506,
+        "tokens_including_first": 303,
+        "engine_decode_ms": 714.566
+      }
+    },
+    "production": {
+      "attempts": 180,
+      "repeated_references": 36,
+      "per_run_counts": [
+        {
+          "valid_clicks": 34,
+          "within_8px": 10,
+          "within_25px": 23
+        },
+        {
+          "valid_clicks": 36,
+          "within_8px": 13,
+          "within_25px": 26
+        },
+        {
+          "valid_clicks": 35,
+          "within_8px": 12,
+          "within_25px": 23
+        },
+        {
+          "valid_clicks": 34,
+          "within_8px": 12,
+          "within_25px": 23
+        },
+        {
+          "valid_clicks": 36,
+          "within_8px": 13,
+          "within_25px": 26
+        }
+      ],
+      "within_8px": 60,
+      "within_25px": 121,
+      "no_valid_click": 5,
+      "click_distance_px": {
+        "median": 14.61,
+        "mean": 51.149,
+        "p95": 203.279
+      },
+      "over_100px": 31,
+      "hit_frequency": {
+        "0": 9,
+        "1": 1,
+        "2": 0,
+        "3": 1,
+        "4": 8,
+        "5": 17
+      },
+      "action_ms": {
+        "median": 200.656,
+        "mean": 227.631,
+        "p95": 406.905
+      },
+      "first_action_packet_ms": {
+        "median": 147.059,
+        "mean": 148.505,
+        "p95": 187.043
+      },
+      "server_first_ms": {
+        "median": 121.702,
+        "mean": 123.457,
+        "p95": 140.922
+      },
+      "tokens_including_first": {
+        "median": 33.0,
+        "mean": 48.15,
+        "p95": 128.0
+      },
+      "engine_decode_ms": {
+        "median": 52.6,
+        "mean": 80.718,
+        "p95": 226.157
+      },
+      "network_and_queue_ms": {
+        "median": 20.137,
+        "mean": 23.215,
+        "p95": 47.739
+      },
+      "num_over_500ms": 1,
+      "longest_action": {
+        "action_ms": 1456.168,
+        "server_first_ms": 134.132,
+        "network_and_queue_ms": 16.179,
+        "tokens_including_first": 728,
+        "engine_decode_ms": 1305.553
+      }
+    },
+    "references_with_more_hits": 6,
+    "references_with_fewer_hits": 6,
+    "references_with_equal_hit_count": 24,
+    "references_with_zero_hits_in_both": 9,
+    "references_with_all_hits_in_both": 14,
+    "hit_rate_difference_pp": 0.0,
+    "per_reference_median_action_difference_ms": {
+      "median": -30.537,
+      "mean": -38.005,
+      "p95": 21.608
+    },
+    "references_with_lower_median_ms": 34
+  },
+  "replay": {
+    "control": {
+      "attempts": 180,
+      "repeated_references": 36,
+      "per_run_counts": [
+        {
+          "valid_clicks": 25,
+          "within_8px": 7,
+          "within_25px": 15
+        },
+        {
+          "valid_clicks": 31,
+          "within_8px": 10,
+          "within_25px": 20
+        },
+        {
+          "valid_clicks": 31,
+          "within_8px": 12,
+          "within_25px": 22
+        },
+        {
+          "valid_clicks": 34,
+          "within_8px": 12,
+          "within_25px": 22
+        },
+        {
+          "valid_clicks": 27,
+          "within_8px": 7,
+          "within_25px": 18
+        }
+      ],
+      "within_8px": 48,
+      "within_25px": 97,
+      "no_valid_click": 32,
+      "click_distance_px": {
+        "median": 14.835,
+        "mean": 49.981,
+        "p95": 196.962
+      },
+      "over_100px": 27,
+      "hit_frequency": {
+        "0": 12,
+        "1": 2,
+        "2": 1,
+        "3": 3,
+        "4": 6,
+        "5": 12
+      },
+      "action_ms": {
+        "median": 227.999,
+        "mean": 238.867,
+        "p95": 357.592
+      },
+      "first_action_packet_ms": {
+        "median": 167.074,
+        "mean": 167.223,
+        "p95": 222.63
+      },
+      "server_first_ms": {
+        "median": 142.778,
+        "mean": 140.904,
+        "p95": 177.767
+      },
+      "tokens_including_first": {
+        "median": 27.0,
+        "mean": 34.617,
+        "p95": 74.0
+      },
+      "engine_decode_ms": {
+        "median": 50.532,
+        "mean": 68.748,
+        "p95": 169.376
+      },
+      "network_and_queue_ms": {
+        "median": 19.485,
+        "mean": 29.031,
+        "p95": 90.319
+      },
+      "num_over_500ms": 4,
+      "longest_action": {
+        "action_ms": 731.38,
+        "server_first_ms": 166.215,
+        "network_and_queue_ms": 116.891,
+        "tokens_including_first": 179,
+        "engine_decode_ms": 448.093
+      }
+    },
+    "production": {
+      "attempts": 180,
+      "repeated_references": 36,
+      "per_run_counts": [
+        {
+          "valid_clicks": 34,
+          "within_8px": 12,
+          "within_25px": 23
+        },
+        {
+          "valid_clicks": 32,
+          "within_8px": 11,
+          "within_25px": 21
+        },
+        {
+          "valid_clicks": 30,
+          "within_8px": 11,
+          "within_25px": 21
+        },
+        {
+          "valid_clicks": 36,
+          "within_8px": 12,
+          "within_25px": 24
+        },
+        {
+          "valid_clicks": 31,
+          "within_8px": 10,
+          "within_25px": 20
+        }
+      ],
+      "within_8px": 56,
+      "within_25px": 109,
+      "no_valid_click": 17,
+      "click_distance_px": {
+        "median": 14.868,
+        "mean": 43.78,
+        "p95": 203.265
+      },
+      "over_100px": 29,
+      "hit_frequency": {
+        "0": 11,
+        "1": 1,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 18
+      },
+      "action_ms": {
+        "median": 207.842,
+        "mean": 225.209,
+        "p95": 341.536
+      },
+      "first_action_packet_ms": {
+        "median": 157.683,
+        "mean": 164.136,
+        "p95": 207.03
+      },
+      "server_first_ms": {
+        "median": 126.818,
+        "mean": 133.45,
+        "p95": 167.373
+      },
+      "tokens_including_first": {
+        "median": 30.0,
+        "mean": 40.778,
+        "p95": 106.0
+      },
+      "engine_decode_ms": {
+        "median": 41.43,
+        "mean": 61.545,
+        "p95": 149.728
+      },
+      "network_and_queue_ms": {
+        "median": 20.16,
+        "mean": 30.014,
+        "p95": 67.228
+      },
+      "num_over_500ms": 4,
+      "longest_action": {
+        "action_ms": 778.367,
+        "server_first_ms": 157.89,
+        "network_and_queue_ms": 584.731,
+        "tokens_including_first": 32,
+        "engine_decode_ms": 35.595
+      }
+    },
+    "references_with_more_hits": 10,
+    "references_with_fewer_hits": 1,
+    "references_with_equal_hit_count": 25,
+    "references_with_zero_hits_in_both": 11,
+    "references_with_all_hits_in_both": 12,
+    "hit_rate_difference_pp": 6.667,
+    "per_reference_median_action_difference_ms": {
+      "median": -17.045,
+      "mean": -17.623,
+      "p95": 56.913
+    },
+    "references_with_lower_median_ms": 26
+  },
+  "workspace": {
+    "control": {
+      "n": 40,
+      "completed": 40,
+      "cases_with_miss": 0,
+      "cases_with_repeats": 2,
+      "done_before_second_feedback": 0,
+      "repeated_events": 3,
+      "clean": 38,
+      "pointer_outcomes": {
+        "hit": 80,
+        "miss": 0,
+        "repeated": 3
+      },
+      "first_action_ms": {
+        "median": 230.55,
+        "mean": 261.535,
+        "p95": 390.6
+      },
+      "pointer_ms": {
+        "median": 211.6,
+        "mean": 226.287,
+        "p95": 336.7
+      }
+    },
+    "production": {
+      "n": 40,
+      "completed": 36,
+      "cases_with_miss": 0,
+      "cases_with_repeats": 9,
+      "done_before_second_feedback": 4,
+      "repeated_events": 14,
+      "clean": 27,
+      "pointer_outcomes": {
+        "hit": 80,
+        "miss": 0,
+        "repeated": 14
+      },
+      "first_action_ms": {
+        "median": 207.15,
+        "mean": 220.248,
+        "p95": 287.6
+      },
+      "pointer_ms": {
+        "median": 189.4,
+        "mean": 198.533,
+        "p95": 287.6
+      }
+    }
+  }
+}

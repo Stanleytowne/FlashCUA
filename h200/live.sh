@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"
+export FC_W4="${FC_W4:-0}" FC_S8="${FC_S8:-0}" FC_VIDEO_FAST="${FC_VIDEO_FAST:-0}"
+export VLLM_DRAFT_VOCAB="${VLLM_DRAFT_VOCAB:-0}" VLLM_GREEDY_VERIFY="${VLLM_GREEDY_VERIFY:-0}"
+export VLLM_RT_TENSOR_DELTA=gpu VLLM_RT_EARLY_ENCODE=1 VLLM_RT_PREENCODE=1 VLLM_RT_FUSED_VIT=1
+export VLLM_ENABLE_V1_MULTIPROCESSING=1 VLLM_ENGINE_READY_TIMEOUT_S=1000
+if [[ "${FC_INLINE:-0}" = 1 ]]; then
+    export VLLM_RT_TENSOR_DELTA=0 VLLM_RT_EARLY_ENCODE=0 VLLM_RT_PREENCODE=0
+    export VLLM_ENABLE_V1_MULTIPROCESSING=0
+fi
+exec "$here/gpu6.sh" python h200/live_h200.py "$@"

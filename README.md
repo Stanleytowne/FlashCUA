@@ -14,6 +14,14 @@
   </p>
 </div>
 
+## Single-GPU Mac fork
+
+This branch is based on FlashCUA `98aa3f4`. It adds a Mac panel with preview, a private SSH transport, and two single-GPU backends. The original Live prompt, session policy and RIL parser are unchanged. The B300 figures below describe the upstream project.
+
+- [RTX PRO 6000 Blackwell (SM120)](sm120/README.md) runs Qwen4 NVFP4 with five-step MTP and custom CUDA kernels. Build the Mac panel with `FC_BACKEND=sm120 h200/build_app.sh` after configuring the worker.
+- [H200](h200/README.md) uses a separate BF16 configuration for a preallocated GPU.
+- [Wave 2.1 measurements](sm120/results/wave21.json) cover one mixed replay. The desktop preset also uses an updated parallel verifier. Weights, keys and connection settings are local to each installation.
+
 Give FlashCUA a typed or spoken instruction. A vision-language model reads your screen and streams clicks and keystrokes back to your desktop. With **Qwen4-35B-A3B on a single B300** and no additional training, we measured [**~100 ms from screen capture to action**](https://cmu-l3.github.io/blog/2026/flashcua/#overview) on short turns.
 
 [![FlashCUA and Skydive playing Human Benchmark Aim Trainer side by side at normal speed](docs/aim-trainer.gif)](https://cmu-l3.github.io/blog/2026/flashcua/#qual-aim)
@@ -105,3 +113,8 @@ If you use FlashCUA in your research, please cite the [blog post](https://cmu-l3
   url    = {https://cmu-l3.github.io/blog/2026/flashcua/}
 }
 ```
+
+
+## License
+
+FlashCUA is licensed under the [Apache License, Version 2.0](LICENSE). See [NOTICE](NOTICE) for third-party credits. Model weights are distributed separately.

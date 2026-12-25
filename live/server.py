@@ -1,7 +1,7 @@
 """The live server: our vLLM and the session loop in one process.   python server.py <run dir> <vllm serve arguments...>
 It answers distance probes from the first second; the model is loaded once <run dir>/go exists; <run dir>/ready appears when sessions are taken."""
 import asyncio
-import ctypes  # noqa: F401
+import ctypes
 import importlib
 import json
 import os
@@ -60,27 +60,45 @@ async def hear(run, s):
     return asyncio.create_task(back())
 
 
-async def main(run, argv):
-    net = wire.Net(os.environ["LIVENET"]); listener = net.listen(int(os.environ.get("LIVE_PORT", "9000"))); links = queue.Queue(); serving = False
+async def main(run, argv, client_factory=None):
+    net = wire.Net(os.environ["LIVENET"]); listener = net.listen(int(os.environ.get("LIVE_PORT", "9000"))); links = queue.Queue(); serving = threading.Event()
+    if not listener: raise RuntimeError("Could not open the Live listener")
+    stopped = threading.Event()
     def accept():
-        while True:
+        while not stopped.is_set():
             l = net.accept(listener, 1000)
             if l is None: continue
-            if serving: links.put(l)
+            if serving.is_set(): links.put(l)
             else: l.send(wire.LOG, wire.ctrl(error="the model is still loading")); time.sleep(.3); l.close()
-    threading.Thread(target=accept, daemon=True).start()
+    thread = threading.Thread(target=accept, daemon=True)
+    thread.start()
+    try:
+        await _serve(run, argv, client_factory, serving, links)
+    finally:
+        stopped.set()
+        if hasattr(net.l, "ln_listener_close"):
+            thread.join()
+            net.l.ln_listener_close.argtypes = [ctypes.c_void_p]
+            net.l.ln_listener_close.restype = None
+            net.l.ln_listener_close(listener)
+            while not links.empty(): links.get_nowait().close()
+
+
+async def _serve(run, argv, client_factory, serving, links):
     while not (run / "go").exists(): await asyncio.sleep(.1)
     t0 = time.time()
     from vllm.engine.arg_utils import AsyncEngineArgs
-    from vllm.entrypoints.launchers.api_server.entry import build_async_engine_client_from_engine_args
+    if client_factory is None:
+        from vllm.entrypoints.launchers.api_server.entry import build_async_engine_client_from_engine_args as client_factory
     from vllm.utils.argparse_utils import FlexibleArgumentParser
     args = AsyncEngineArgs.add_cli_args(FlexibleArgumentParser()).parse_args(argv)
-    async with build_async_engine_client_from_engine_args(AsyncEngineArgs.from_cli_args(args)) as engine:
+    async with client_factory(AsyncEngineArgs.from_cli_args(args)) as engine:
         import session
         frames = session.Frames(engine); sizes = [tuple(x) for x in options(run).get("sizes", [[1920, 1088]])]
         while True:                                                                    # an error here must not cost the loaded model: wait for new code
             try: await warm(engine, frames, session, sizes); break
             except Exception:
+                if os.getenv("FC_LIVE_STRICT") == "1": raise
                 import traceback; traceback.print_exc(); print("warm-up failed; waiting for new code", flush=True); m = Path(session.__file__).stat().st_mtime
                 while Path(session.__file__).stat().st_mtime == m: await asyncio.sleep(.3)
                 await asyncio.sleep(.3); importlib.reload(wire); importlib.reload(session); frames = session.Frames(engine)
@@ -94,10 +112,11 @@ async def main(run, argv):
             sock.unlink(missing_ok=True); ears_p = subprocess.Popen([sys.executable, str(me), str(sock)]); ears_p.m = me.stat().st_mtime; t = time.time()
             while not sock.exists() and ears_p.poll() is None and time.time() - t < 240: await asyncio.sleep(.2)
         await ears_up()
-        serving = True; (run / "ready").write_text(f"{time.time() - t0:.0f}"); print(f"ready after {time.time() - t0:.0f} s", flush=True); k = 0
+        serving.set(); (run / "ready").write_text(f"{time.time() - t0:.0f}"); print(f"ready after {time.time() - t0:.0f} s", flush=True); k = 0
+        local_socket = bool(os.environ.get("FC_SOCKET"))
         while True:
             try: link = links.get_nowait()
-            except queue.Empty: await ears_up(); await asyncio.sleep(.02); continue
+            except queue.Empty: await ears_up(); await asyncio.sleep(.002 if local_socket else .02); continue
             k += 1; importlib.reload(wire); importlib.reload(session); o = options(run); print(f"session {k}: round trip {link.rtt():.1f} ms, options {o}", flush=True); frames.__class__ = session.Frames
             s = session.Session(engine, link, frames, o); ears = await hear(run, s); beat = asyncio.create_task(touch(run / "active"))
             async def newest():                                                        # a new connection (it knows the key) takes over: the old one may be dead without having said so
@@ -110,14 +129,18 @@ async def main(run, argv):
             beat.cancel(); over.cancel()
             if ears: ears.cancel()
             if s.dumping: await asyncio.gather(*s.dumping, return_exceptions=True)
-            # Only complete logs may be picked up by the launcher.
-            log = run / f"session{k:05d}.json"
-            tmp = log.with_suffix(".tmp")
-            tmp.write_text(json.dumps(s.log))
-            tmp.replace(log)
+            # The private desktop client never needs a transcript on disk.
+            if os.environ.get("FC_DESKTOP") != "1":
+                log = run / f"session{k:05d}.json"
+                tmp = log.with_suffix(".tmp")
+                tmp.write_text(json.dumps(s.log))
+                tmp.replace(log)
             print(f"session {k} over: {len(s.log)} entries", flush=True)
-            await asyncio.sleep(.5)
+            # The Unix socket sends synchronously. Link.close takes both IO
+            # locks, so the next instruction need not pay the UDP drain delay.
+            if not local_socket: await asyncio.sleep(.5)
             link.close()
+            if k == int(os.environ.get("FC_LIVE_SESSIONS", "0")): break
 
 
 if __name__ == "__main__":

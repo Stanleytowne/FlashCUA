@@ -1,0 +1,186 @@
+#!/usr/bin/python3 -I
+"""给本机 FlashCUA 构建复用专用签名。不更改 macOS 隐私授权。"""
+import argparse
+import hashlib
+import os
+from pathlib import Path
+import plistlib
+import re
+import shutil
+import subprocess as sp
+import sys
+import tempfile
+
+APP = Path.home() / 'Documents/coding/flashcua/FlashCUA.app'
+BID = 'local.flashcua.h200'
+LABEL = 'FlashCUA Local Signing ' + str(os.getuid())
+STATE = Path.home() / '.config/flashcua/signing'
+CERT = STATE / 'local.der'
+SEC = '/usr/bin/security'
+CS = '/usr/bin/codesign'
+SSL = '/usr/bin/openssl'
+
+
+def require(ok, message):
+    if not ok:
+        raise RuntimeError(message)
+
+
+def output(*args):
+    return sp.check_output(args, text=True, stderr=sp.STDOUT)
+
+
+def run(*args):
+    sp.run(args, check=True)
+
+
+def inspect(app):
+    info = app / 'Contents/Info.plist'
+    exe = app / 'Contents/MacOS/FlashCUA'
+    require(app.is_dir() and not app.is_symlink(), '找不到项目内的 FlashCUA.app，或该路径为链接。')
+    require(not any(p.is_symlink() for p in app.rglob('*')), '应用包内有符号链接，停止签名。')
+    p = plistlib.loads(info.read_bytes())
+    require(p.get('CFBundleIdentifier') == BID and p.get('CFBundleExecutable') == 'FlashCUA'
+            and p.get('FCBackend') in ('sm120', 'h200') and exe.is_file(), '应用标识或后端异常。')
+    output(CS, '--verify', '--strict', app)
+    desc = output(CS, '-d', '-r-', '--verbose=3', app)
+    require(('Identifier=' + BID + '\n') in desc, '代码签名标识不匹配。')
+    return desc
+
+
+def fingerprint(cert):
+    # macOS codesign 以证书的 SHA-1 指纹选择身份。实际签名用 SHA-256。
+    return hashlib.sha1(cert.read_bytes()).hexdigest().upper()
+
+
+def requirement(fp):
+    return 'identifier "' + BID + '" and certificate leaf = H"' + fp + '"'
+
+
+def matches(app, fp):
+    desc = output(CS, '-d', '-r-', app)
+    return (fp.lower() in desc.lower() and 'cdhash ' not in desc.lower() and
+            sp.run([CS, '--verify', '--strict', '-R=' + requirement(fp), app],
+                   stdout=sp.DEVNULL, stderr=sp.DEVNULL).returncode == 0)
+
+
+def generate(folder, password):
+    # 临时目录仅本人可读，密钥导入后随目录清理。不需要把登录密码交给脚本。
+    cfg, pem, key, der, bundle = [folder / n for n in ('req.cnf','cert.pem','key.pem','cert.der','sign.p12')]
+    cfg.write_text('[req]\ndistinguished_name=dn\nprompt=no\nx509_extensions=ext\n[dn]\nCN=' + LABEL +
+                   '\n[ext]\nbasicConstraints=critical,CA:FALSE\nkeyUsage=critical,digitalSignature\n'
+                   'extendedKeyUsage=critical,codeSigning\nsubjectKeyIdentifier=hash\n')
+    sp.run([SSL,'req','-newkey','rsa:3072','-nodes','-x509','-sha256','-days','3650',
+            '-config',cfg,'-keyout',key,'-out',pem],check=True,stderr=sp.PIPE)
+    run(SSL,'x509','-in',pem,'-outform','DER','-out',der)
+    run(SSL,'pkcs12','-export','-inkey',key,'-in',pem,'-out',bundle,'-name',LABEL,
+        '-certpbe','PBE-SHA1-3DES','-keypbe','PBE-SHA1-3DES','-passout','pass:' + password)
+    return der, bundle
+
+
+def identity():
+    kc = Path(output(SEC,'default-keychain','-d','user').strip().strip('"'))
+    require(kc.is_file() and kc.parent == Path.home()/'Library/Keychains', '请先设置当前用户的登录钥匙串。')
+    STATE.mkdir(mode=0o700, parents=True, exist_ok=True)
+    require(not STATE.is_symlink() and STATE.stat().st_uid == os.getuid() and
+            STATE.stat().st_mode & 0o022 == 0, '签名配置目录应只允许本人写入。')
+    if not CERT.exists():
+        require(LABEL not in output(SEC,'find-identity','-p','codesigning',kc),
+                '钥匙串已有同名身份，但缺少原证书文件。请先恢复 local.der，避免更换身份。')
+        print('首次设置会创建 FlashCUA 专用的本机代码签名身份，放入当前用户钥匙串。')
+        print('如系统要求信任，只设置当前用户的代码签名用途。密码只在 macOS 弹窗中输入。')
+        with tempfile.TemporaryDirectory(dir=STATE) as td:
+            password = os.urandom(24).hex()
+            der, bundle = generate(Path(td), password)
+            status = sp.run([SEC,'import',bundle,'-k',kc,'-f','pkcs12','-P',password,'-x','-T',CS])
+            require(status.returncode == 0, '导入签名身份失败。请在本机桌面终端运行并确认登录钥匙串已解锁。')
+            der.replace(CERT)
+    require(CERT.is_file() and not CERT.is_symlink(), '专用签名证书路径异常。')
+    fp = fingerprint(CERT)
+    def listed(valid):
+        rows = output(SEC,'find-identity',*(['-v'] if valid else []),'-p','codesigning',kc)
+        return any(fp in row.upper() and ('"'+LABEL+'"') in row for row in rows.splitlines())
+    require(listed(False), '找不到已绑定的专用签名身份。请检查登录钥匙串，不会退回临时签名。')
+    if not listed(True):
+        run(SSL,'x509','-inform','DER','-in',CERT,'-noout','-checkend','0')
+        print('将请求仅将这张本机证书用于当前用户的代码签名信任。')
+        run(SEC,'add-trusted-cert','-r','trustRoot','-p','codeSign','-k',kc,CERT)
+    require(listed(True), '系统尚未接受专用签名身份，已保留原应用。')
+    return kc, fp
+
+
+def idle():
+    require(sp.run(['/usr/bin/pgrep','-x','FlashCUA'],stdout=sp.DEVNULL).returncode == 1,
+            '请先关闭正在运行的 FlashCUA 面板，再执行这条命令。脚本不会中断任务。')
+
+
+def install(app, kc, fp):
+    old = inspect(app)
+    if matches(app, fp):
+        print('已经是同一个签名，无需重签。')
+        return
+    require('Signature=adhoc' in old,'检测到其他正式签名，未覆盖。')
+    with tempfile.TemporaryDirectory(dir=app.parent, prefix='.fc-sign-') as td:
+        candidate = Path(td) / app.name
+        shutil.copytree(app,candidate,symlinks=True)
+        inspect(candidate)
+        run(CS,'--force','--sign',fp,'--keychain',kc,'--timestamp=none','--digest-algorithm=sha256',
+            '-r=designated => '+requirement(fp),candidate)
+        inspect(candidate)
+        require(matches(candidate,fp), '新签名未通过身份校验，原应用未动。')
+        idle()
+        require(old == inspect(app),'打包期间应用发生了变化，请稍后重试。')
+        # 同卷交换，任一步失败都能保留原应用。
+        import ctypes
+        swap = ctypes.CDLL(None,use_errno=True).renamex_np
+        swap.argtypes = (ctypes.c_char_p,ctypes.c_char_p,ctypes.c_uint)
+        swap.restype = ctypes.c_int
+        def exchange():
+            if swap(os.fsencode(app),os.fsencode(candidate),2) != 0:
+                raise OSError(ctypes.get_errno(), '交换应用包失败')
+        exchange()
+        try:
+            inspect(app)
+            require(matches(app,fp),'安装后签名验证失败。')
+        except BaseException:
+            exchange()
+            raise
+    print('FlashCUA 已签名并通过身份校验。')
+
+
+def main():
+    os.umask(0o077)
+    require(os.getuid() != 0,'请用自己的账户运行，不要加 sudo。')
+    parser = argparse.ArgumentParser(description=__doc__)
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument('--check',action='store_true',help='只查看签名，不做任何改动')
+    group.add_argument('--no-open',action='store_true',help='签名后不启动应用')
+    a = parser.parse_args()
+    desc = inspect(APP)
+    known = CERT.is_file() and matches(APP, fingerprint(CERT))
+    if a.check:
+        print(APP)
+        print('签名状态', '已绑定专用身份' if known else '临时签名' if 'Signature=adhoc' in desc else '其他签名')
+        print(next((x for x in desc.splitlines() if 'designated =>' in x), '无身份规则'))
+        print('此检查只核对签名，不读取系统隐私数据库。')
+        return
+    idle()
+    require(known or 'Signature=adhoc' in desc, '检测到其他签名，未修改。')
+    if not known:
+        install(APP,*identity())
+    else:
+        print('已使用 FlashCUA 专用签名。')
+    if not a.no_open:
+        run('/usr/bin/open',APP)
+    print('首次请在面板打开「允许控制」后点「权限」检查，按系统提示确认后可关回预览。')
+    print('若系统要求退出重开，请重新打开 FlashCUA。后续打包请在启动前运行本命令。')
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except (OSError, RuntimeError, sp.CalledProcessError, plistlib.InvalidFileException) as e:
+        print('操作未完成。',e,file=sys.stderr)
+        if getattr(e,'output',None): print(e.output,file=sys.stderr)
+        if getattr(e,'stderr',None): print(e.stderr,file=sys.stderr)
+        sys.exit(1)
