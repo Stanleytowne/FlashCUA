@@ -2,6 +2,10 @@ import Foundation
 
 /// The control process owns the worker's SSH stdin. Closing the pipe also works during warm-up.
 @MainActor final class H200Worker {
+    nonisolated static let bundled = Bundle.main.bundleIdentifier == "local.flashcua.h200"
+    nonisolated static func usesPanel(_ args: [String]) -> Bool {
+        args.contains { ["--panel", "--check", "--layout-check"].contains($0) }
+    }
     // One explicit destination for the whole invocation. Never fail over screenshots.
     static let pro6000: Bool = {
         let args = CommandLine.arguments

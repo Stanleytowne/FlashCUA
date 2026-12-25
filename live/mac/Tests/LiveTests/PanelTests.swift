@@ -3,6 +3,15 @@ import CoreGraphics
 @testable import Live
 
 final class PanelTests: XCTestCase {
+    func testLiveIsDefaultForBothBackends() {
+        for flags in [[], ["--small"], ["--pro6000"], ["--h200", "--small"]] {
+            XCTAssertFalse(H200Worker.usesPanel(flags))
+        }
+        for flag in ["--panel", "--check", "--layout-check"] {
+            XCTAssertTrue(H200Worker.usesPanel(["--small", flag]))
+        }
+    }
+
     func testPanelClearsClickInQuartzCoordinates() throws {
         let screen = CGRect(x: 0, y: 0, width: 1920, height: 1080)
         let visible = CGRect(x: 0, y: 64, width: 1920, height: 992)

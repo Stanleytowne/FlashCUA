@@ -4,11 +4,12 @@ import Foundation
 
 setvbuf(stdout, nil, _IOLBF, 0)
 _ = NSApplication.shared                                       // (capture needs the window server connection this makes)
-if Bundle.main.bundleIdentifier == "local.flashcua.h200" {
-    MainActor.assumeIsolated { H200Panel.run(Array(CommandLine.arguments.dropFirst())) }
+var args = Array(CommandLine.arguments.dropFirst())
+if H200Worker.bundled && H200Worker.usesPanel(args) {
+    MainActor.assumeIsolated { H200Panel.run(args) }
     exit(0)
 }
-var args = Array(CommandLine.arguments.dropFirst()); let mode = args.isEmpty ? "app" : args.removeFirst()
+let mode = args.isEmpty || (H200Worker.bundled && args[0].hasPrefix("-")) ? "app" : args.removeFirst()
 func opt(_ n: String) -> String? { args.firstIndex(of: "--" + n).flatMap { $0 + 1 < args.count ? args[$0 + 1] : "" } }
 func num(_ n: String, _ d: Double) -> Double { opt(n).flatMap(Double.init) ?? d }
 func fail(_ s: String) -> Never { FileHandle.standardError.write((s + "\n").data(using: .utf8)!); exit(1) }
@@ -16,7 +17,12 @@ func save(_ log: [[String: Any]], _ path: String) { if let d = try? JSONSerializ
 
 nonisolated(unsafe) var finished: Double?
 if !args.contains("--as-before") { MainActor.assumeIsolated { Hands.readLayout() } }
-Eyes.use(opt("size") ?? UserDefaults.standard.string(forKey: "size")); Session.every = num("tick", UserDefaults.standard.object(forKey: "tick") as? Double ?? 100)
+if H200Worker.bundled {
+    Eyes.use(args.contains("--small") ? "1024x576" : "1280x736")
+    Session.every = 100
+} else {
+    Eyes.use(opt("size") ?? UserDefaults.standard.string(forKey: "size")); Session.every = num("tick", UserDefaults.standard.object(forKey: "tick") as? Double ?? 100)
+}
 switch mode {
 case "app": MainActor.assumeIsolated { LiveApp.run() }
 

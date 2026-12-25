@@ -37,8 +37,10 @@ with tempfile.TemporaryDirectory(dir=".build/h200", prefix="bundle-") as d:
         CFBundleExecutable="FlashCUA", CFBundlePackageType="APPL", LSMinimumSystemVersion="26.0",
         CFBundleShortVersionString="1.0", CFBundleVersion="1", LSUIElement=True,
         FCPython=sys.executable, FCBackend=backend,
-        NSScreenCaptureUsageDescription="只有提交任务时，FlashCUA 才会把主屏幕画面通过 SSH 发送到面板所示的 GPU 实例，供模型分析。",
-        NSAccessibilityUsageDescription="打开允许控制后，FlashCUA 会按指令操作鼠标和键盘。",
+        NSMicrophoneUsageDescription="点击麦克风后，FlashCUA 使用麦克风接收语音指令。",
+        NSSpeechRecognitionUsageDescription="FlashCUA 在这台 Mac 上将语音转成文字，并向服务器发送指令。",
+        NSScreenCaptureUsageDescription="连接期间，FlashCUA 通过 SSH 将主屏幕画面发送到所配置的 GPU 实例。点 × 暂停共享。",
+        NSAccessibilityUsageDescription="FlashCUA 会按你的指令操作鼠标和键盘。按 Esc 停止。",
     )
     (tree / "Info.plist").write_bytes(plistlib.dumps(info))
     subprocess.run(["plutil", "-lint", tree / "Info.plist"], check=True)

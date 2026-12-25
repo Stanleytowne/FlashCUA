@@ -18,7 +18,11 @@ import SwiftUI
     @Published var result = "" { didSet { if !result.isEmpty { words = "" }; keepResult() } }   // what it did or found, once it is done: under the pill until the next request, or 20 s
     @Published var failed = false
     var listening: Bool { state != .off && mic }
-    var chip: (String, Bool)? { !problem.isEmpty ? (problem, true) : words.isEmpty ? nil : (words, false) }
+    var chip: (String, Bool)? {
+        if !problem.isEmpty { return (problem, true) }
+        if H200Worker.bundled && state == .connecting && workerRelay == nil { return ("正在加载模型…  Esc 取消", false) }
+        return words.isEmpty ? nil : (words, false)
+    }
     private var fading: DispatchWorkItem?, resultFading: DispatchWorkItem?
     private(set) var pending: String?
     private func keepResult() { resultFading?.cancel(); guard !result.isEmpty else { return }; let w = DispatchWorkItem { [weak self] in MainActor.assumeIsolated { self?.result = "" } }; resultFading = w; DispatchQueue.main.asyncAfter(deadline: .now() + 20, execute: w) }
@@ -35,7 +39,11 @@ import SwiftUI
     }
     private var fresh = true, early: [(Data, Double)] = []     // sound from before the connection is up
     private let eyes = Eyes(), ears = Ears(); private var hands: Hands!, session: Session?, key: StopKey?
-    private var endpoint: [String: String] { (try? JSONSerialization.jsonObject(with: Data(contentsOf: FileManager.default.homeDirectoryForCurrentUser.appending(path: "live/endpoint.json")))) as? [String: String] ?? [:] }
+    private var worker: H200Worker?, workerRelay: String?
+    private var endpoint: [String: String] {
+        if H200Worker.bundled { return ["asr": "0"] }
+        return (try? JSONSerialization.jsonObject(with: Data(contentsOf: FileManager.default.homeDirectoryForCurrentUser.appending(path: "live/endpoint.json")))) as? [String: String] ?? [:]
+    }
 
     func start() {
         hands = Hands(area: { [eyes] in eyes.area }, pid: testWindow); let d = UserDefaults.standard
@@ -44,12 +52,14 @@ import SwiftUI
         if hands.keepPointer { let h = hands!; Eyes.agent = { h.pointer } }
         if d.object(forKey: "overlay") as? Bool ?? true { hands.show = { n, p, t in MainActor.assumeIsolated { Overlay.shared.act(n, p, t) } } }
         ears.limit = UserDefaults.standard.object(forKey: "silence") as? Double ?? 200
-        if !CGPreflightScreenCaptureAccess() { CGRequestScreenCaptureAccess() }
-        if !AXIsProcessTrustedWithOptions(["AXTrustedCheckOptionPrompt": true] as CFDictionary) { problem = "Allow Live under Privacy & Security: Accessibility, then start it again" }
+        if !H200Worker.bundled {
+            if !CGPreflightScreenCaptureAccess() { CGRequestScreenCaptureAccess() }
+            if !AXIsProcessTrustedWithOptions(["AXTrustedCheckOptionPrompt": true] as CFDictionary) { problem = "Allow Live under Privacy & Security: Accessibility, then start it again" }
+            key = StopKey { [weak self] in self?.stop() }
+        }
         ears.onWords = { w in Task { @MainActor in if self.listening { self.words = w } } }
         ears.onSentence = { t, last, end in Task { @MainActor in if self.listening { self.say(t, at: end) } } }
-        ears.local = UserDefaults.standard.string(forKey: "voice") == "mac"; ears.onPcm = { d, t in Task { @MainActor in guard self.listening else { return }; self.level = min(1, Model.loudness(d) / 5000); if let s = self.session { for (d, t) in self.early { s.audio(d, t) }; self.early = []; s.audio(d, t) } else { self.early.append((d, t)); if self.early.count > 500 { self.early.removeFirst() } } } }
-        key = StopKey { [weak self] in self?.stop() }
+        ears.local = H200Worker.bundled || UserDefaults.standard.string(forKey: "voice") == "mac"; ears.onPcm = { d, t in Task { @MainActor in guard self.listening else { return }; self.level = min(1, Model.loudness(d) / 5000); if let s = self.session { for (d, t) in self.early { s.audio(d, t) }; self.early = []; s.audio(d, t) } else { self.early.append((d, t)); if self.early.count > 500 { self.early.removeFirst() } } } }
         eyes.onBlind = { [weak self] in Task { @MainActor in self?.seeAgain() } }
         NotificationCenter.default.addObserver(forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main) { [weak self] _ in MainActor.assumeIsolated { self?.seeAgain(); if opt("shots") == nil, let p = LiveApp.panel, !NSScreen.screens.contains(where: { $0.visibleFrame.intersects(p.frame) }) { LiveApp.home() } } }
         ears.onDead = { [weak self] d in Task { @MainActor in guard let self, self.running, self.listening else { return }; self.micSays(d ? (Model.lidClosed ? "The microphone is off: the Mac's lid is closed. Open it, or choose another microphone. Typing works." : "The microphone gives no sound at all. Typing works.") : nil) } }
@@ -144,7 +154,7 @@ import SwiftUI
         guard state != .off else { return }
         let e = endpoint
         if !Model.allowsVoice(local: ears.local, endpoint: e) && mic { mute() }
-        guard let relay = opt("relay") ?? e["relay"] else { state = .lost; retry(); return }; state = .connecting; setenv("LIVE_KEY", e["key"] ?? "", 1)
+        guard let relay = H200Worker.bundled ? workerRelay : (opt("relay") ?? e["relay"]) else { state = .lost; retry(); return }; state = .connecting; setenv("LIVE_KEY", e["key"] ?? "", 1)
         let eyes = eyes, hands = hands!, epoch = connectionEpoch
         Task.detached {
             let s = Session(relay: relay, eyes: eyes, hands: hands)
@@ -232,22 +242,67 @@ import SwiftUI
         // connection failure schedules a retry and can enter .lost.
         guard state != .off else { return }
         pending = nil
+        if H200Worker.bundled && session == nil { toggle(); return }
         if let session { session.stop(); state = .ready }
         action = "stopped"
         Overlay.shared.reset()
     }
+    // The private build waits for its SSH relay before opening the screen or microphone.
+    private func prepareWorker() {
+        problem = ""
+        guard CGPreflightScreenCaptureAccess(), AXIsProcessTrusted() else {
+            toggle()
+            problem = "请在系统设置中允许 FlashCUA 录屏和使用辅助功能。"
+            return
+        }
+        if key?.works != true { key = StopKey { [weak self] in self?.stop() } }
+        guard key?.works == true else {
+            toggle()
+            problem = "无法监听 Esc，请检查 FlashCUA 的输入监控权限。"
+            return
+        }
+        if workerRelay != nil { activate(); return }
+        let engine = H200Worker()
+        worker = engine
+        do {
+            try engine.start(size: "\(Eyes.w)x\(Eyes.h)") { [weak self, weak engine] event in
+                guard let self, let engine, self.worker === engine else { return }
+                self.workerEvent(event)
+            }
+        } catch { workerEvent(.init(status: "python")) }
+    }
+
+    private func workerEvent(_ event: H200Worker.Event) {
+        if event.status == "ready", let relay = event.relay, relay.hasPrefix("unix:/tmp/fcu-") {
+            workerRelay = relay
+            if state == .connecting { activate() }
+            return
+        }
+        worker?.stop()
+        worker = nil
+        workerRelay = nil
+        guard state != .off else { return }
+        toggle()
+        problem = ["expired", "closed"].contains(event.status) ? "服务已结束。再次提交可重新加载。" : event.message
+    }
+
+    private func activate() {
+        let epoch = connectionEpoch
+        Task {
+            guard epoch == connectionEpoch else { return }
+            await open()
+            guard epoch == connectionEpoch else { return }
+            if state == .off { shut() } else { connect() }
+        }
+    }
+
     func toggle() {
         connectionEpoch += 1
         if state == .off {
-            let epoch = connectionEpoch
             state = .connecting
-            Task {
-                guard epoch == connectionEpoch else { return }
-                await open()
-                guard epoch == connectionEpoch else { return }
-                if state == .off { shut() } else { connect() }
-            }
+            if H200Worker.bundled { prepareWorker() } else { activate() }
         } else {
+            if workerRelay == nil { worker?.stop(); worker = nil }
             let s = session
             session = nil
             state = .off

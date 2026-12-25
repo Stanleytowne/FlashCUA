@@ -172,7 +172,7 @@ def main():
         print('已使用 FlashCUA 专用签名。')
     if not a.no_open:
         run('/usr/bin/open',APP)
-    print('首次请在面板打开「允许控制」后点「权限」检查，按系统提示确认后可关回预览。')
+    print('Live 中回车会直接执行。请在系统设置中核对 FlashCUA 的录屏和辅助功能权限。')
     print('若系统要求退出重开，请重新打开 FlashCUA。后续打包请在启动前运行本命令。')
 
 

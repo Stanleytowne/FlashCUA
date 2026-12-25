@@ -16,7 +16,7 @@
 
 ## Single-GPU Mac fork
 
-This branch is based on FlashCUA `98aa3f4`. It adds a Mac panel with preview, a private SSH transport, and two single-GPU backends. The original Live prompt, session policy and RIL parser are unchanged. The B300 figures below describe the upstream project.
+This branch is based on FlashCUA `98aa3f4`. The Mac app opens the upstream Live pill by default. Return executes a request, Esc stops actions, and × pauses screen sharing. This branch adds private SSH transport, two single-GPU backends, and an optional preview panel (launch with `--panel`). The original Live prompt, session policy and RIL parser are unchanged. The B300 figures below describe the upstream project.
 
 - [RTX PRO 6000 Blackwell (SM120)](sm120/README.md) runs Qwen4 NVFP4 with five-step MTP and custom CUDA kernels. Build the Mac panel with `FC_BACKEND=sm120 h200/build_app.sh` after configuring the worker.
 - [H200](h200/README.md) uses a separate BF16 configuration for a preallocated GPU.
