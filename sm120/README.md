@@ -9,7 +9,11 @@ python3.12 -I -B sm120/pro_bridge.py --probe
 
 第一条只验证 SSH 和远端的受限入口。第二条会加载权重，通过 Swift 端和真实 SSH 通道提交中、英文两次合成图预览，结束时退出。加载时间取决于存储和内核缓存。
 
-**回车会直接执行指令，可能连续操作键鼠。** 请避开敏感窗口。在暂停状态下打字启动不会开启麦克风。点击麦克风使用 Mac 本地英文识别。连接期间，主屏幕画面和指令会通过 SSH 发送到租用的机器，任务结束后仍共享屏幕。按 Esc 停止动作，鼠标移到输入框上点 × 暂停共享，再点 × 退出并释放服务。服务进程默认最多运行 20 分钟，结束后请重新提交指令。需要旧版预览面板时先退出应用，再执行 `open FlashCUA.app --args --panel`。
+**回车会直接执行指令，可能连续操作键鼠。** 请避开敏感窗口。在暂停状态下打字启动不会开启麦克风。点击麦克风即可说普通话，断句后会自动提交指令。连接期间，主屏幕画面和指令会通过 SSH 发送到租用的机器，任务结束后仍共享屏幕。按 Esc 停止动作，鼠标移到输入框上点 × 暂停共享，再点 × 退出并释放服务。服务进程默认最多运行 20 分钟，结束后请重新提交指令。需要旧版预览面板时先退出应用，再执行 `open FlashCUA.app --args --panel`。
+
+语音由 Mac 本地识别，只有识别出的文字作为指令发送。右键点击浮窗，在「语音识别」中选择「普通话」或「English (US)」，选择会保存在当前 Mac。首次使用某种语言时系统可能下载语音模型。普通话默认停顿约半秒断句。关麦后仍可打字。
+
+可用 `./FlashCUA.app/Contents/MacOS/FlashCUA hear --file /path/to/sample.wav --language zh_CN --seconds 15` 测试录音文件。此模式只打印断句结果，不连接 GPU 或操作桌面。英文使用 `en_US`。
 
 **退出应用不会关闭云实例，也不会停止实例计费。**
 
@@ -30,7 +34,7 @@ python3.12 -I -B sm120/pro_bridge.py --probe
 - 一台已分配的 SM120 设备。运行时按 GPU UUID、设备数量和已有任务检查，进程锁只允许一个后端运行。不会申请其他 GPU，不修改系统功耗、频率或网络配置。
 - 使用 [RadixArk/Qwen4-35B-A3B-NVFP4](https://huggingface.co/RadixArk/Qwen4-35B-A3B-NVFP4) 的 11 个分片，包括 MTP。提交号和摘要在 [weights.json](weights.json)。[processor.json](processor.json) 仅提供官方 Live 适配所需的处理器和分词文件。加载时检查 40 层专家的量化方案和特殊 token ID。
 - 单请求、单流，保留 Live 的采样参数、提示词、画面尺寸、更新节奏、动作和历史管理。会话可用原生 MTP 预测多个 token，目标模型负责验证。没有启用强制接受、合成接受率或贪心替代。
-- SSH 控制连接管理进程寿命，数据连接承载会话。Mac 仅对数据套接字设置服务类型。数据通道问候前遇到 EOF 可重建一次，握手成功后断开直接报错，绝不重发已提交的操作。每条指令使用独立会话，空闲时不发高频心跳。应用模式关闭会话转储和性能诊断。
+- SSH 控制连接管理进程寿命，数据连接承载会话。Mac 仅对数据套接字设置服务类型。数据通道问候前遇到 EOF 可重建一次，握手成功后断开直接报错，绝不重发已提交的操作。Live 浮窗在暂停之前复用同一会话。应用模式关闭会话转储和性能诊断。
 - Mac 的连接信息、受限密钥和固定主机公钥保存在 `~/.config/flashcua/pro6000/`，不随仓库和应用包分发。换实例要先重新核验主机公钥和 GPU 标识。应用不会自动回退到 H200。
 
 ## 构建和复测
@@ -51,7 +55,13 @@ bash src/sm120/device.sh python -Bs sm120/tests/sparse_test.py
 
 [options.sh](options.sh) 将桌面配置与基准测试分离，[device.sh](device.sh) 检查设备，[profile.sh](profile.sh) 只启动本地 Unix 套接字服务。[port.py](port.py) 在该进程内安装 SM120 路径，不向其他模型服务加载补丁。修改 NVFP4 分块布局或编译架构后应重新验证 CUDA 测试和 Mac 自检。直接换未经验证的 vLLM 版本可能导致接口或内存布局不匹配。
 
-可选的 [flashcua-permissions](../flashcua-permissions) 只处理本机代码签名，固定检查 `~/Documents/coding/flashcua/FlashCUA.app`。运行 `./flashcua-permissions --check` 可查看签名，`--no-open` 会在应用关闭时创建或复用当前用户的专用签名身份并签名。首次签名可能要求确认钥匙串和代码签名信任。实际录屏和控制权限由 macOS 单独管理。
+可选的 [flashcua-permissions](../flashcua-permissions) 只处理本机代码签名，固定检查 `~/Documents/coding/flashcua/FlashCUA.app`。运行 `./flashcua-permissions --check` 可查看签名，`--no-open` 会在应用关闭时创建或复用当前用户的专用签名身份并签名。首次签名可能要求确认钥匙串和代码签名信任。绑定后，`h200/build_app.sh` 在替换应用前自动复用并核验本机身份。证书丢失或签名失败时保留原有签名的应用。每台 Mac 各用自己的钥匙串。实际录屏和控制权限由 macOS 单独管理。
+
+### 换机时核对环境
+
+2026-12-26 核对过的服务端使用 Python 3.12、[锁定的依赖](requirements.txt)和[固定版本的 vLLM](../v1/WHEEL.sha256)。在完整仓库中运行 `python3.12 -B tools/prepare.py live` 可生成 Live 所用的 `.build/live/<摘要>/vllm_patch`。部署到 GPU 主机时，把生成的目录连同代码放在 `src` 下。在新建且装好依赖的专用环境中，从 `src` 的上一级运行 `env/bin/python -B src/sm120/apply_live.py --aux`，即可复现本次核对的 Live 和 [DFlash2 补丁](aux.patch)。该命令会写入专用环境。桌面端默认仍用 MTP。重新核验新机器的 GPU 后再配置 `run/device`，SSH 密钥和主机公钥也要单独配置。
+
+[旧桌面参数](tests/pre_wave21.sh)和[验证内核的实验入口](tests/verification.py)只供离线对照。前者保留 Wave 2.1 之前的配置。后者的 `install()` 读取 `FC_VERIFY_TILE` 与可选的 `FC_RESAMPLE_TILE`，只修改调用它的测试进程。桌面服务不加载这两个文件。
 
 ## 2026-12-25 单卡实测
 

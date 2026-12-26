@@ -3,6 +3,20 @@ import CoreAudio
 import Foundation
 import Speech
 
+enum VoiceLanguage: String, CaseIterable, Sendable {
+    case mandarin = "zh_CN", english = "en_US"
+
+    var title: String { self == .mandarin ? "普通话" : "English (US)" }
+    static let preference = "voiceLanguage"
+    static func resolve(_ value: String?, bundled: Bool) -> Self {
+        if let value, let language = Self(rawValue: value) { return language }
+        return bundled ? .mandarin : .english
+    }
+    static var current: Self {
+        resolve(UserDefaults.standard.string(forKey: preference), bundled: H200Worker.bundled)
+    }
+}
+
 /// The microphone (or a file played at its own speed), always listening: what is being said, and where a sentence ends.
 /// A sentence ends when it has been silent for `limit` ms and the recognizer's text has caught up with the last sound.
 final class Ears {
@@ -17,15 +31,18 @@ final class Ears {
     private var finals: [(String, Double, Double)] = [], early_: [(String, Double, Double)] = [], cut = 0.0   // pieces of text with their audio times; what starts before `cut` was handed out
     private var covered = 0.0, pushed = -1.0, pushedAt = 0.0, textAt = 0.0                                    // audio time the text reaches; the sound the silence was pushed for, and when
 
-    func start(file: URL? = nil) async throws {
+    private var generation = 0, mandarin = false
+    func start(file: URL? = nil, language: VoiceLanguage = .current) async throws {
         if !local { format = AVAudioFormat(commonFormat: .pcmFormatInt16, sampleRate: 16000, channels: 1, interleaved: true); try listen(file); return }
-        guard let loc = await SpeechTranscriber.supportedLocale(equivalentTo: Locale(identifier: "en_US")) else { throw NSError(domain: "no speech recognition for English here", code: 1) }
+        mandarin = language == .mandarin
+        guard let loc = await SpeechTranscriber.supportedLocale(equivalentTo: Locale(identifier: language.rawValue)) else { throw NSError(domain: "Unsupported voice language " + language.rawValue, code: 1) }
         let t = SpeechTranscriber(locale: loc, transcriptionOptions: [], reportingOptions: [.volatileResults, .fastResults], attributeOptions: [.audioTimeRange])
         if let r = try await AssetInventory.assetInstallationRequest(supporting: [t]) { print("installing the system's speech model"); try await r.downloadAndInstall() }
         let a = SpeechAnalyzer(modules: [t], options: .init(priority: .userInitiated, modelRetention: .processLifetime)); analyzer = a
         guard let f = await SpeechAnalyzer.bestAvailableAudioFormat(compatibleWith: [t]) else { throw NSError(domain: "no audio format", code: 1) }; format = f; try await a.prepareToAnalyze(in: f)
         let (s, c) = AsyncStream<AnalyzerInput>.makeStream(); feed = c; try await a.start(inputSequence: s)
-        Task.detached(priority: .high) { do { for try await r in t.results { let e = CMTimeGetSeconds(r.range.end) * 1e3, fin = r.isFinal, now = Clock.ms(), s0 = CMTimeGetSeconds(r.range.start) * 1e3; var w: [(String, Double, Double)] = []; for u in r.text.runs { let g = u.audioTimeRange; w.append((String(r.text.characters[u.range]), g.map { CMTimeGetSeconds($0.start) * 1e3 } ?? (w.last?.2 ?? s0), g.map { CMTimeGetSeconds($0.end) * 1e3 } ?? (w.last?.2 ?? s0))) }; self.q.async { self.text(w, fin, e, now) } } } catch { print("recognizer: \(error)") } }
+        let turn = q.sync { generation }
+        Task.detached(priority: .high) { do { for try await r in t.results { let e = CMTimeGetSeconds(r.range.end) * 1e3, fin = r.isFinal, now = Clock.ms(), s0 = CMTimeGetSeconds(r.range.start) * 1e3; var w: [(String, Double, Double)] = []; for u in r.text.runs { let g = u.audioTimeRange; w.append((String(r.text.characters[u.range]), g.map { CMTimeGetSeconds($0.start) * 1e3 } ?? (w.last?.2 ?? s0), g.map { CMTimeGetSeconds($0.end) * 1e3 } ?? (w.last?.2 ?? s0))) }; self.q.async { if turn == self.generation { self.text(w, fin, e, now) } } } } catch { print("recognizer: \(error)") } }
         try listen(file)
     }
     /// The default microphone, directly. (AVAudioEngine ties it to the current sound output in one device: with a broken or virtual output it does not start, after 10 s.)
@@ -54,7 +71,17 @@ final class Ears {
     private var device = AudioDeviceID(0), proc: AudioDeviceIOProcID?, watching = false
     var onDevice: (() -> Void)?                               // the user has chosen another microphone
     /// The microphone is let go (its light goes out); `start` begins afresh.
-    func stop() { if let p = proc { AudioDeviceStop(device, p); AudioDeviceDestroyIOProcID(device, p); proc = nil }; feed?.finish(); feed = nil; q.async { self.conv = nil; self.talking = false; self.loud = 0; self.dead = 0; self.heardAny = false } }
+    func stop() {
+        if let p = proc { AudioDeviceStop(device, p); AudioDeviceDestroyIOProcID(device, p); proc = nil }
+        // Each analyzer starts its audio timestamps at zero, including after a language switch.
+        q.sync {
+            generation += 1
+            feed?.finish(); feed = nil; analyzer = nil; conv = nil; format = nil
+            talking = false; loud = 0; dead = 0; heardAny = false; floor = -60
+            finals = []; early_ = []; cut = 0; covered = 0; heard = 0
+            pushed = -1; pushedAt = 0; textAt = 0; lastSound = 0; soundAt = 0
+        }
+    }
 
     private func play(_ u: URL) {
         Thread.detachNewThread { Thread.current.qualityOfService = .userInteractive; guard let f = try? AVAudioFile(forReading: u) else { print("cannot read \(u.path)"); return }
@@ -75,7 +102,12 @@ final class Ears {
         floor = db < floor ? db * 0.3 + floor * 0.7 : min(floor + 0.02, -30); let is_ = db > max(floor + 12, -52); loud = is_ ? loud + 1 : 0
         if loud >= 3 { if !talking && trace { print(String(format: "%7.0f  sound", now - t0)) }; talking = true }
         if is_ && talking { lastSound = now; soundAt = heard }
-        if talking, now - lastSound >= early, pushed < soundAt { pushed = soundAt; pushedAt = now; push(1000) }
+        // Mandarin interim results can represent the entire utterance as one untimed run.
+        // Keep pauses within a phrase and finalize each utterance before the next one.
+        if talking, now - lastSound >= (mandarin ? max(early, 400) : early), pushed < soundAt {
+            pushed = soundAt; pushedAt = now; push(1000)
+            if mandarin, let analyzer { Task { try? await analyzer.finalize(through: nil) } }
+        }
         check(now)
     }
     private func push(_ ms: Double) {
@@ -88,9 +120,9 @@ final class Ears {
         if trace { print(String(format: "%7.0f  %@ up to %.0f%@: %@", now - t0, fin ? "FINAL" : "early", end, pushedAt > 0 ? String(format: " (%.0f ms after the push)", now - pushedAt) : "", w.map { String(format: "%@[%.0f]", $0.0, $0.1) }.joined())) }
         onWords?(pending)
     }
-    private var pending: String { (finals + early_).filter { $0.1 >= cut - 1 }.map { $0.0 }.joined().trimmingCharacters(in: CharacterSet(charactersIn: " .,\n")) }
+    private var pending: String { (finals + early_).filter { $0.1 >= cut - 1 }.map { $0.0 }.joined().trimmingCharacters(in: CharacterSet(charactersIn: " .,。，、　\n")) }
     private func check(_ now: Double) {
-        guard talking, now - lastSound >= limit, (covered >= soundAt && now - textAt >= 8) || now - lastSound > 1500 else { return }     // silent long enough, and the text has caught up (it comes in bursts)
+        guard talking, now - lastSound >= (mandarin ? max(limit, 520) : limit), (covered >= soundAt && now - textAt >= 8) || now - lastSound > 1500 else { return }     // silent long enough, and the text has caught up (it comes in bursts)
         talking = false; let p = pending; cut = soundAt + 60; if !p.isEmpty { onSentence?(p, lastSound, now) }
     }
 }

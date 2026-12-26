@@ -12,6 +12,13 @@ import SwiftUI
     @Published var action = ""
     @Published var ms = ""
     @Published var typed = ""
+    @Published private(set) var voiceLanguage = VoiceLanguage.current
+    func selectVoice(_ language: VoiceLanguage) {
+        guard language != voiceLanguage else { return }
+        voiceLanguage = language
+        UserDefaults.standard.set(language.rawValue, forKey: VoiceLanguage.preference)
+        if running && screenReady && listening { deaf(); hear() }
+    }
     @Published var mic = true
     @Published var problem = ""
     @Published var level = 0.0                                // how loud the microphone is, 0...1
@@ -57,8 +64,6 @@ import SwiftUI
             if !AXIsProcessTrustedWithOptions(["AXTrustedCheckOptionPrompt": true] as CFDictionary) { problem = "Allow Live under Privacy & Security: Accessibility, then start it again" }
             key = StopKey { [weak self] in self?.stop() }
         }
-        ears.onWords = { w in Task { @MainActor in if self.listening { self.words = w } } }
-        ears.onSentence = { t, last, end in Task { @MainActor in if self.listening { self.say(t, at: end) } } }
         ears.local = H200Worker.bundled || UserDefaults.standard.string(forKey: "voice") == "mac"; ears.onPcm = { d, t in Task { @MainActor in guard self.listening else { return }; self.level = min(1, Model.loudness(d) / 5000); if let s = self.session { for (d, t) in self.early { s.audio(d, t) }; self.early = []; s.audio(d, t) } else { self.early.append((d, t)); if self.early.count > 500 { self.early.removeFirst() } } } }
         eyes.onBlind = { [weak self] in Task { @MainActor in self?.seeAgain() } }
         NotificationCenter.default.addObserver(forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main) { [weak self] _ in MainActor.assumeIsolated { self?.seeAgain(); if opt("shots") == nil, let p = LiveApp.panel, !NSScreen.screens.contains(where: { $0.visibleFrame.intersects(p.frame) }) { LiveApp.home() } } }
@@ -101,10 +106,23 @@ import SwiftUI
             return
         }
         micTurn += 1; let mine = micTurn, before = micTask, e = ears, f = testSound.map { URL(fileURLWithPath: $0) }
+        let language = voiceLanguage
         micTask = Task.detached {
             await before?.value
+            guard await self.wantsMic(mine) else { return }
+            e.onWords = { w in Task { @MainActor in if self.wantsMic(mine) { self.words = w } } }
+            e.onSentence = { t, _, end in Task { @MainActor in if self.wantsMic(mine) { self.say(t, at: end) } } }
             while await self.wantsMic(mine) {
-                do { try await e.start(file: f); await self.micSays(nil); return } catch { await self.micSays("The microphone does not start, trying again. Typing works."); e.stop(); try? await Task.sleep(for: .seconds(1)) }
+                do {
+                    try await e.start(file: f, language: language)
+                    if await self.wantsMic(mine) { await self.micSays(nil) }
+                    return
+                } catch {
+                    e.stop()
+                    guard await self.wantsMic(mine) else { return }
+                    await self.micSays("The microphone or speech model (" + language.title + ") could not start. Retrying. Typing works.")
+                    try? await Task.sleep(for: .seconds(1))
+                }
             }
         }
     }
@@ -393,7 +411,17 @@ struct Pill: View {
         .fixedSize().onGeometryChange(for: CGSize.self, of: { $0.size }) { s in if !preview { LiveApp.fit(s) } }
         .environment(\.colorScheme, .dark)
         .animation(.spring(response: 0.32, dampingFraction: 0.86), value: wide).animation(.spring(response: 0.3, dampingFraction: 0.8), value: working).animation(.easeOut(duration: 0.2), value: m.chip?.0).animation(.easeOut(duration: 0.2), value: m.result)
-        .contextMenu { Button("Quit Live") { NSApp.terminate(nil) } }
+        .contextMenu {
+            if H200Worker.bundled {
+                Picker("语音识别", selection: Binding(get: { m.voiceLanguage }, set: { m.selectVoice($0) })) {
+                    ForEach(VoiceLanguage.allCases, id: \.self) { language in
+                        Text(language.title).tag(language)
+                    }
+                }.pickerStyle(.menu)
+                Divider()
+            }
+            Button("Quit Live") { NSApp.terminate(nil) }
+        }
     }
 }
 

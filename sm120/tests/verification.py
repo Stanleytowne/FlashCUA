@@ -6,6 +6,7 @@ and STORE_FAST pairs, and leave its Triton kernels and sampling math intact.
 """
 
 import dis
+import os
 from types import FunctionType
 
 
@@ -39,3 +40,14 @@ def sized(fn, vocab, resample):
     )
     result.__kwdefaults__ = fn.__kwdefaults__
     return result
+
+
+def install():
+    from vllm.v1.worker.gpu.spec_decode import rejection_sampler
+
+    vocab = int(os.environ["FC_VERIFY_TILE"])
+    resample = int(os.getenv("FC_RESAMPLE_TILE", "1024"))
+    rejection_sampler.rejection_sample = sized(
+        rejection_sampler.rejection_sample, vocab, resample
+    )
+    print("SM120: GPU verification tiles", vocab, resample)

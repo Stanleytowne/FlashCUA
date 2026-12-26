@@ -78,6 +78,14 @@ final class PanelTests: XCTestCase {
         }
     }
 
+    func testLocalSpeechLanguage() {
+        XCTAssertEqual(VoiceLanguage.resolve(nil, bundled: true), .mandarin)
+        XCTAssertEqual(VoiceLanguage.resolve("en_US", bundled: true), .english)
+        XCTAssertEqual(VoiceLanguage.resolve("zh_CN", bundled: true), .mandarin)
+        XCTAssertEqual(VoiceLanguage.resolve("invalid", bundled: true), .mandarin)
+        XCTAssertEqual(VoiceLanguage.resolve(nil, bundled: false), .english)
+    }
+
     func testVoiceRequiresServerOrLocalRecognition() async {
         await MainActor.run {
             XCTAssertFalse(Model.allowsVoice(local: false, endpoint: ["asr": "0"]))

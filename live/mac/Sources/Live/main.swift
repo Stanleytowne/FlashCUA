@@ -124,7 +124,8 @@ case "run":                                                   // a session witho
 
 case "hear":                                                  // speech alone:  live hear [--file x.wav] [--seconds 10] [--limit 200] [--trace]
     let ears = Ears(); ears.limit = num("limit", 200); ears.trace = args.contains("--trace"); ears.onSentence = { t, last, end in print(String(format: "SENTENCE, %.0f ms after the last sound: %@", end - last, t)) }
-    Task { do { try await ears.start(file: opt("file").map { URL(fileURLWithPath: $0) }) } catch { fail("speech: \(error)") }; print("listening") }; RunLoop.main.run(until: Date().addingTimeInterval(num("seconds", 10)))
+    let language = VoiceLanguage.resolve(opt("language") ?? VoiceLanguage.current.rawValue, bundled: H200Worker.bundled)
+    Task { do { try await ears.start(file: opt("file").map { URL(fileURLWithPath: $0) }, language: language) } catch { fail("speech: \(error)") }; print("listening") }; RunLoop.main.run(until: Date().addingTimeInterval(num("seconds", 10)))
 
 default: fail("live stage | look | hear | run | ril")
 }

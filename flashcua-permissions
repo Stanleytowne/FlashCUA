@@ -78,13 +78,14 @@ def generate(folder, password):
     return der, bundle
 
 
-def identity():
+def identity(*, setup=True):
     kc = Path(output(SEC,'default-keychain','-d','user').strip().strip('"'))
     require(kc.is_file() and kc.parent == Path.home()/'Library/Keychains', '请先设置当前用户的登录钥匙串。')
-    STATE.mkdir(mode=0o700, parents=True, exist_ok=True)
+    if setup:
+        STATE.mkdir(mode=0o700, parents=True, exist_ok=True)
     require(not STATE.is_symlink() and STATE.stat().st_uid == os.getuid() and
             STATE.stat().st_mode & 0o022 == 0, '签名配置目录应只允许本人写入。')
-    if not CERT.exists():
+    if setup and not CERT.exists() and not CERT.is_symlink():
         require(LABEL not in output(SEC,'find-identity','-p','codesigning',kc),
                 '钥匙串已有同名身份，但缺少原证书文件。请先恢复 local.der，避免更换身份。')
         print('首次设置会创建 FlashCUA 专用的本机代码签名身份，放入当前用户钥匙串。')
@@ -101,7 +102,7 @@ def identity():
         rows = output(SEC,'find-identity',*(['-v'] if valid else []),'-p','codesigning',kc)
         return any(fp in row.upper() and ('"'+LABEL+'"') in row for row in rows.splitlines())
     require(listed(False), '找不到已绑定的专用签名身份。请检查登录钥匙串，不会退回临时签名。')
-    if not listed(True):
+    if setup and not listed(True):
         run(SSL,'x509','-inform','DER','-in',CERT,'-noout','-checkend','0')
         print('将请求仅将这张本机证书用于当前用户的代码签名信任。')
         run(SEC,'add-trusted-cert','-r','trustRoot','-p','codeSign','-k',kc,CERT)
@@ -114,6 +115,28 @@ def idle():
             '请先关闭正在运行的 FlashCUA 面板，再执行这条命令。脚本不会中断任务。')
 
 
+def sign_candidate(candidate, kc, fp):
+    inspect(candidate)
+    run(CS,'--force','--sign',fp,'--keychain',kc,'--timestamp=none','--digest-algorithm=sha256',
+        '-r=designated => '+requirement(fp),candidate)
+    inspect(candidate)
+    require(matches(candidate,fp), '新签名未通过身份校验，原应用未动。')
+
+
+def sign_build(candidate, dest):
+    # Only the explicit setup command may create a new key or request trust.
+    old = inspect(dest) if dest.exists() else ''
+    if not CERT.exists() and not CERT.is_symlink():
+        require(not old or 'Signature=adhoc' in old,
+                '缺少本机签名证书，保留已签名的应用。请先恢复 local.der。')
+        return
+    kc, fp = identity(setup=False)
+    require(not old or 'Signature=adhoc' in old or matches(dest, fp),
+            '目标应用绑定了其他身份，未覆盖。')
+    sign_candidate(candidate, kc, fp)
+    print('已复用本机 FlashCUA 专用签名。')
+
+
 def install(app, kc, fp):
     old = inspect(app)
     if matches(app, fp):
@@ -123,11 +146,7 @@ def install(app, kc, fp):
     with tempfile.TemporaryDirectory(dir=app.parent, prefix='.fc-sign-') as td:
         candidate = Path(td) / app.name
         shutil.copytree(app,candidate,symlinks=True)
-        inspect(candidate)
-        run(CS,'--force','--sign',fp,'--keychain',kc,'--timestamp=none','--digest-algorithm=sha256',
-            '-r=designated => '+requirement(fp),candidate)
-        inspect(candidate)
-        require(matches(candidate,fp), '新签名未通过身份校验，原应用未动。')
+        sign_candidate(candidate, kc, fp)
         idle()
         require(old == inspect(app),'打包期间应用发生了变化，请稍后重试。')
         # 同卷交换，任一步失败都能保留原应用。
@@ -173,7 +192,7 @@ def main():
     if not a.no_open:
         run('/usr/bin/open',APP)
     print('Live 中回车会直接执行。请在系统设置中核对 FlashCUA 的录屏和辅助功能权限。')
-    print('若系统要求退出重开，请重新打开 FlashCUA。后续打包请在启动前运行本命令。')
+    print('若系统要求退出重开，请重新打开 FlashCUA。后续使用 h200/build_app.sh 打包时会复用本机签名。')
 
 
 if __name__ == '__main__':

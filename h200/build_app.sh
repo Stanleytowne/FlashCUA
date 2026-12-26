@@ -5,8 +5,8 @@ umask 077
 cd "$(dirname "$0")/.."
 [[ "$(uname)" = Darwin ]] || { echo 'Build this app on the Mac' >&2; exit 1; }
 if [[ "${1:-}" != "--bundle-only" ]]; then h200/build_mac.sh; fi
-python3.12 - <<'PY'
-import os, plistlib, shutil, subprocess, sys, tempfile
+python3.12 -I - <<'PY'
+import os, plistlib, runpy, shutil, subprocess, sys, tempfile
 from pathlib import Path
 
 backend = os.environ.get("FC_BACKEND", "h200")
@@ -46,6 +46,8 @@ with tempfile.TemporaryDirectory(dir=".build/h200", prefix="bundle-") as d:
     subprocess.run(["plutil", "-lint", tree / "Info.plist"], check=True)
     subprocess.run(["codesign", "--force", "--sign", "-", app], check=True)
     subprocess.run(["codesign", "--verify", "--strict", app], check=True)
+    # Verify the new signature before replacing the installed app.
+    runpy.run_path("flashcua-permissions")["sign_build"](app, dest)
     backup = Path(d) / "previous.app"
     if dest.exists():
         dest.rename(backup)
